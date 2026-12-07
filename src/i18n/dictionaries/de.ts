@@ -197,7 +197,7 @@ const de: Dictionary = {
   breakSec: {
     l1: "Weniger Suchen nach Plänen.",
     l2: "Mehr Abende, über die man spricht.",
-    imgAlt: "Das Lykpass-Logo über einer jubelnden Konzertmenge im Bühnenlicht",
+    imgAlt: "Volles Open-Air-Festival vor einer beleuchteten Bühne bei Nacht",
   },
   org: {
     tA: "Für Veranstalter: ein Satz bis zum",

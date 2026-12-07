@@ -197,7 +197,7 @@ const fr: Dictionary = {
   breakSec: {
     l1: "Moins de temps à chercher.",
     l2: "Plus de soirées dont on parle.",
-    imgAlt: "Le logo Lykpass au-dessus d’une foule de concert sous les lumières de la scène",
+    imgAlt: "Une foule de festival en plein air face à une scène éclairée, de nuit",
   },
   org: {
     tA: "Organisateurs : une phrase pour un événement",

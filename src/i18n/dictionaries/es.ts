@@ -197,7 +197,7 @@ const es: Dictionary = {
   breakSec: {
     l1: "Menos tiempo buscando planes.",
     l2: "Más noches de las que hablar.",
-    imgAlt: "El logo de Lykpass sobre un público de concierto bajo las luces del escenario",
+    imgAlt: "Un festival al aire libre lleno de gente frente a un escenario iluminado",
   },
   org: {
     tA: "Organizadores: de una frase a un evento",

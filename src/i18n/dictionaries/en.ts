@@ -195,7 +195,7 @@ const en = {
   breakSec: {
     l1: "Less scrolling for plans.",
     l2: "More nights worth talking about.",
-    imgAlt: "The Lykpass logo over a cheering concert crowd under stage lights",
+    imgAlt: "A packed outdoor festival crowd facing a lit stage at night",
   },
   org: {
     tA: "For organizers: one sentence to a",
