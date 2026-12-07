@@ -87,7 +87,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         "@id": `${site.url}/#organization`,
         name: site.name,
         url: site.url,
-        logo: `${site.url}/icon.svg`,
+        logo: `${site.url}/brand/lykpass-icon-512.png`,
       },
       {
         "@type": "WebSite",

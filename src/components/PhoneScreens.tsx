@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowLeftRight, BellRing, Check, Heart, MessageCircle, Ticket } from "lucide-react";
-import { Boron } from "./Boron";
+import { Boris } from "./Boris";
 import dance from "../../public/images/dance-floor.jpg";
 import party from "../../public/images/party-crowd.jpg";
 import wax from "../../public/images/waxprint-dancers.jpg";
@@ -33,7 +33,7 @@ export function FeedScreen() {
               <p className="text-[0.95rem] font-bold text-ink">{e.t}</p>
               <p className="tabular text-[0.78rem] text-mute">{e.m}</p>
               <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-tint px-2.5 py-1 text-[0.72rem] font-semibold text-brand-ink">
-                <Boron size={17} delay={-1.5} className="-my-0.5" /> {e.why}
+                <Boris size={17} delay={-1.5} className="-my-0.5" /> {e.why}
               </p>
             </div>
           </div>

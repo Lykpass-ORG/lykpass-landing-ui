@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { Boron } from "./Boron";
+import { Boris } from "./Boris";
 import heroImg from "../../public/images/crowd-golden.jpg";
 import { WaitlistForm } from "./WaitlistForm";
 import { TypedQuery } from "./TypedQuery";
@@ -76,7 +76,7 @@ export function Hero() {
         <div style={{ animationDelay: "0.5s" }} className="hero-rise hidden lg:block" aria-hidden>
           <div className="ml-auto max-w-[25rem] rounded-[var(--radius-panel)] bg-surface p-3 text-ink shadow-lift">
             <div className="flex items-center gap-3.5 rounded-[20px] bg-tint px-4 pb-4 pt-6">
-              <Boron size={50} thinking className="-my-2" />
+              <Boris size={50} thinking className="-my-2" />
               <TypedQuery lines={t.hero.queries} className="text-[1.02rem] font-medium" />
             </div>
             <div className="flex items-center justify-between px-3 pb-1 pt-3 text-sm text-mute">

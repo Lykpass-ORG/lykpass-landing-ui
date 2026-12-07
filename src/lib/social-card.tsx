@@ -2,9 +2,10 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { LOGO_LYK, LOGO_ORANGE, LOGO_PASS, LOGO_TICKET, LOGO_VIEWBOX } from "@/lib/logo-paths";
 
-// Same outline as the Boron component; duplicated because this module renders on the server only.
-const BORON_EGG =
+// Same outline as the Boris component; duplicated because this module renders on the server only.
+const BORIS_EGG =
   "M24 4.5C35.2 4.5 43.6 15.6 43.6 27.4C43.6 38.2 35.2 45 24 45C12.8 45 4.4 38.2 4.4 27.4C4.4 15.6 12.8 4.5 24 4.5Z";
 
 export const cardSize = { width: 1200, height: 630 };
@@ -40,25 +41,27 @@ const ab = (b64: string) => {
   return u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength) as ArrayBuffer;
 };
 
-function Mark({ size = 44 }: { size?: number }) {
+/** The Lykpass wordmark: white "LYK" and ticket, orange "PASS". */
+function Wordmark({ height = 64 }: { height?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32">
-      <path
-        d="M6 5h20a3 3 0 0 1 3 3v4.2a3.8 3.8 0 0 0 0 7.6V24a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-4.2a3.8 3.8 0 0 0 0-7.6V8a3 3 0 0 1 3-3Z"
-        fill={C.brand}
-      />
-      <path d="M21 9v14" stroke="#fff" strokeOpacity=".45" strokeWidth="1.4" strokeDasharray="2 2" />
-      <path d="m13.2 10.4 1.25 3.35 3.35 1.25-3.35 1.25-1.25 3.35-1.25-3.35L8.6 15l3.35-1.25 1.25-3.35Z" fill={C.ink} />
+    <svg width={Math.round((height * 529) / 159)} height={height} viewBox={LOGO_VIEWBOX}>
+      {LOGO_LYK.map((d) => (
+        <path key={d.slice(0, 16)} d={d} fill={C.white} />
+      ))}
+      {LOGO_PASS.map((d) => (
+        <path key={d.slice(0, 16)} d={d} fill={LOGO_ORANGE} />
+      ))}
+      <path d={LOGO_TICKET} fill={C.white} />
     </svg>
   );
 }
 
 /**
- * Boron at full fidelity for the still card: shaded egg head, party hat with pom-pom,
+ * Boris at full fidelity for the still card: shaded egg head, party hat with pom-pom,
  * blush, eye shine, and (optionally) the party blower out mid-toot.
  * Each <svg> is rasterised on its own, so the gradient ids can repeat safely.
  */
-function BoronStill({ size = 38, blower = false }: { size?: number; blower?: boolean }) {
+function BorisStill({ size = 38, blower = false }: { size?: number; blower?: boolean }) {
   // viewBox leaves room above for the hat and to the right for the blower.
   const vb = blower ? { x: 0, y: -16, w: 72, h: 64 } : { x: 0, y: -16, w: 48, h: 64 };
   return (
@@ -79,7 +82,7 @@ function BoronStill({ size = 38, blower = false }: { size?: number; blower?: boo
           <stop offset="100%" stopColor="#081a17" />
         </linearGradient>
       </defs>
-      <path d={BORON_EGG} fill="url(#skin)" />
+      <path d={BORIS_EGG} fill="url(#skin)" />
       <path d="M9.2 35.6C12.4 40.6 17.6 43.2 24 43.2C30.4 43.2 35.6 40.6 38.8 35.6" fill="none" stroke="#ffb07a" strokeOpacity=".45" strokeWidth="1.1" strokeLinecap="round" />
       <ellipse cx="17.2" cy="12.6" rx="6.6" ry="3.6" fill="url(#sheen)" transform="rotate(-24 17.2 12.6)" />
       <g transform="translate(1.6 0) rotate(-14 24 7)">
@@ -121,7 +124,7 @@ function BoronStill({ size = 38, blower = false }: { size?: number; blower?: boo
 /**
  * The share card for Open Graph and Twitter: localized headline on deep green,
  * the hero photo in a rounded frame, the product's ask bar floating over it,
- * and Boron (party hat on, blower out) perched on the bar.
+ * and Boris (party hat on, blower out) perched on the bar.
  */
 export async function renderSocialCard(t: Dictionary, host: string) {
   const a = await assets();
@@ -152,9 +155,8 @@ export async function renderSocialCard(t: Dictionary, host: string) {
             padding: "64px 28px 60px 72px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <Mark />
-            <span style={{ fontFamily: "Bricolage", fontSize: 40, letterSpacing: -1.6 }}>lykpass</span>
+          <div style={{ display: "flex", alignItems: "center" }}>
+            <Wordmark height={72} />
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", fontFamily: "Bricolage", fontSize: headline, lineHeight: 0.98, letterSpacing: -2.6 }}>
@@ -205,9 +207,9 @@ export async function renderSocialCard(t: Dictionary, host: string) {
             />
           </div>
 
-          {/* Boron, party-ready, perched on the ask bar */}
+          {/* Boris, party-ready, perched on the ask bar */}
           <div style={{ position: "absolute", right: 58, bottom: 244, display: "flex" }}>
-            <BoronStill size={178} blower />
+            <BorisStill size={178} blower />
           </div>
 
           <div
@@ -237,7 +239,7 @@ export async function renderSocialCard(t: Dictionary, host: string) {
                 fontWeight: 600,
               }}
             >
-              <BoronStill size={40} />
+              <BorisStill size={40} />
               <span style={{ display: "flex", flex: 1 }}>{t.hero.queries[0]}</span>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20, padding: "14px 10px 4px", fontSize: 18 }}>

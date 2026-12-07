@@ -1,11 +1,11 @@
 "use client";
 
 import { ArrowRight, LayoutDashboard, MessageCircleQuestion, SearchCheck, Ticket } from "lucide-react";
-import { Boron } from "./Boron";
+import { Boris } from "./Boris";
 import { useI18n } from "@/i18n/I18nProvider";
 
 const skillIcons = [SearchCheck, MessageCircleQuestion, Ticket, LayoutDashboard];
-// Where each speech bubble floats around Boron on larger screens.
+// Where each speech bubble floats around Boris on larger screens.
 // Kept clear of the party hat (top centre) and the blower (right of the mouth).
 const bubbleSpots = [
   "left-[3%] top-[21%]",
@@ -14,12 +14,12 @@ const bubbleSpots = [
   "right-[4%] bottom-[7%]",
 ];
 
-/** Boron is element 5: five electrons on two tilted orbits frame the character. */
+/** Five sparks on two tilted orbits frame the character. */
 function Orbits() {
   return (
     <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden>
       {/* Electrons placed on their ellipse: (200 + rx·cosθ, 200 + ry·sinθ) before the tilt. */}
-      <g className="boron-orbit" style={{ transformOrigin: "200px 200px" }}>
+      <g className="boris-orbit" style={{ transformOrigin: "200px 200px" }}>
         <g transform="rotate(-24 200 200)">
           <ellipse cx="200" cy="200" rx="170" ry="70" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="1.2" />
           <circle cx="40" cy="176" r="4.5" fill="var(--brand)" />
@@ -27,7 +27,7 @@ function Orbits() {
           <circle cx="142" cy="266" r="3.5" fill="#fff" fillOpacity=".7" />
         </g>
       </g>
-      <g className="boron-orbit-rev" style={{ transformOrigin: "200px 200px" }}>
+      <g className="boris-orbit-rev" style={{ transformOrigin: "200px 200px" }}>
         <g transform="rotate(32 200 200)">
           <ellipse cx="200" cy="200" rx="150" ry="58" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="1.2" />
           <circle cx="350" cy="200" r="4.5" fill="var(--brand)" />
@@ -38,12 +38,12 @@ function Orbits() {
   );
 }
 
-export function MeetBoron() {
+export function MeetBoris() {
   const { t } = useI18n();
-  const b = t.boron;
+  const b = t.boris;
 
   return (
-    <section id="boron" aria-labelledby="boron-title" className="bg-paper py-20 sm:py-32">
+    <section id="boris" aria-labelledby="boris-title" className="bg-paper py-20 sm:py-32">
       <div className="mx-auto grid max-w-[78rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         {/* Stage */}
         <div className="on-ink relative min-w-0" data-reveal>
@@ -51,7 +51,7 @@ export function MeetBoron() {
             <Orbits />
             {/* Nudged down so the party hat, which rises above the head, keeps its headroom. */}
             <div className="absolute inset-0 grid place-items-center pt-[12%]">
-              <Boron
+              <Boris
                 size={250}
                 track
                 grounded
@@ -82,7 +82,7 @@ export function MeetBoron() {
 
         {/* Copy */}
         <div className="min-w-0">
-          <h2 id="boron-title" className="text-[clamp(2.05rem,7vw,4.1rem)] font-extrabold leading-[0.98] text-ink" data-reveal>
+          <h2 id="boris-title" className="text-[clamp(2.05rem,7vw,4.1rem)] font-extrabold leading-[0.98] text-ink" data-reveal>
             {b.t1}
             <br />
             <span className="text-brand">{b.t2}</span>
