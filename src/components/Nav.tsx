@@ -8,10 +8,9 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useI18n } from "@/i18n/I18nProvider";
 import { appLink } from "@/lib/site";
 
-const appHref = appLink("/");
-
 export function Nav() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const appHref = appLink("/", locale);
   const [solid, setSolid] = useState(false);
   const [lifted, setLifted] = useState(false);
   const [open, setOpen] = useState(false);

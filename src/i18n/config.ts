@@ -14,7 +14,13 @@ export const hasLocale = (value: string): value is Locale => (locales as readonl
 /** Flag image from flagcdn.com, sized for crisp display at 2x. */
 export const flagUrl = (code: string, width: 20 | 40 | 80 = 40) => `https://flagcdn.com/w${width}/${code}.png`;
 
-/** Remember the visitor's language so the root redirect uses it next time. */
+/**
+ * Remember the visitor's language so the root redirect uses it next time. With
+ * NEXT_PUBLIC_LOCALE_COOKIE_DOMAIN=.lykpass.com the cookie is shared with the web app (app.lykpass.com),
+ * which reads the same NEXT_LOCALE cookie, so a language picked here carries over there and back.
+ */
 export function rememberLocale(locale: Locale) {
-  document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; samesite=lax`;
+  const domain = process.env.NEXT_PUBLIC_LOCALE_COOKIE_DOMAIN;
+  const secure = location.protocol === "https:" ? "; secure" : "";
+  document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; samesite=lax${domain ? `; domain=${domain}` : ""}${secure}`;
 }

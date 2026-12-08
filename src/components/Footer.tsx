@@ -4,11 +4,10 @@ import { Logo } from "./Logo";
 import { useI18n } from "@/i18n/I18nProvider";
 import { appLink } from "@/lib/site";
 
-const findEventsHref = appLink("/events");
-const createEventHref = appLink("/organizer/new");
-
 export function Footer() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const findEventsHref = appLink("/events", locale);
+  const createEventHref = appLink("/organizer/new", locale);
   const appCol =
     findEventsHref && createEventHref
       ? [{ title: t.footer.app, links: [[t.footer.findEvents, findEventsHref], [t.footer.createEvent, createEventHref]] }]

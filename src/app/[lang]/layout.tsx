@@ -53,11 +53,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       alternateLocale: locales.filter((l) => l !== lang).map((l) => localeMeta[l].og),
     },
     twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-    },
+    robots: site.indexable
+      ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
+      : { index: false, follow: false },
     formatDetection: { telephone: false, email: false, address: false },
   };
 }
