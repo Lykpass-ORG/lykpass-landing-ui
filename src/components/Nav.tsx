@@ -6,6 +6,9 @@ import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useI18n } from "@/i18n/I18nProvider";
+import { appLink } from "@/lib/site";
+
+const appHref = appLink("/");
 
 export function Nav() {
   const { t } = useI18n();
@@ -70,6 +73,16 @@ export function Nav() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <LanguageSwitcher onInk={onInk} />
           <ThemeToggle onInk={onInk} />
+          {appHref && (
+            <a
+              href={appHref}
+              className={`hidden whitespace-nowrap rounded-full px-3.5 py-2 text-[0.93rem] font-semibold transition-colors duration-300 md:inline-flex ${
+                onInk ? "text-white hover:bg-white/10" : "text-ink hover:bg-tint"
+              }`}
+            >
+              {t.nav.openApp}
+            </a>
+          )}
           <a
             href="#early-access"
             className={`hidden whitespace-nowrap rounded-full px-5 py-2.5 text-[0.95rem] font-semibold transition-colors duration-300 md:inline-flex ${
@@ -113,6 +126,17 @@ export function Nav() {
               </a>
             </li>
           ))}
+          {appHref && (
+            <li>
+              <a
+                href={appHref}
+                tabIndex={open ? 0 : -1}
+                className="block border-b border-white/10 py-4 font-[family-name:var(--font-display)] text-2xl font-bold tracking-[-0.03em]"
+              >
+                {t.nav.openApp}
+              </a>
+            </li>
+          )}
         </ul>
         <a
           href="#early-access"

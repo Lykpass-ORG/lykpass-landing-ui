@@ -2,10 +2,19 @@
 
 import { Logo } from "./Logo";
 import { useI18n } from "@/i18n/I18nProvider";
+import { appLink } from "@/lib/site";
+
+const findEventsHref = appLink("/events");
+const createEventHref = appLink("/organizer/new");
 
 export function Footer() {
   const { t } = useI18n();
+  const appCol =
+    findEventsHref && createEventHref
+      ? [{ title: t.footer.app, links: [[t.footer.findEvents, findEventsHref], [t.footer.createEvent, createEventHref]] }]
+      : [];
   const cols = [
+    ...appCol,
     {
       title: t.footer.product,
       links: [
@@ -26,7 +35,7 @@ export function Footer() {
 
   return (
     <footer className="bg-paper">
-      <div className="mx-auto grid max-w-[78rem] grid-cols-2 gap-10 px-5 py-14 sm:px-8 sm:py-16 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div className={`mx-auto grid max-w-[78rem] grid-cols-2 gap-10 px-5 py-14 sm:px-8 sm:py-16 ${appCol.length ? "md:grid-cols-[1.5fr_1fr_1fr_1fr]" : "md:grid-cols-[1.5fr_1fr_1fr]"}`}>
         <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-4 max-w-[22rem] text-[0.95rem] leading-relaxed text-mute">{t.footer.tagline}</p>
