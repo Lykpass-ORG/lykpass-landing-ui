@@ -19,7 +19,7 @@ export function HumansDecide() {
     <section aria-labelledby="humans-title" className="bg-paper py-20 sm:py-36">
       <div className="mx-auto max-w-[78rem] px-5 sm:px-8">
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-2 lg:items-end">
-          <h2 id="humans-title" className="text-[clamp(2.05rem,7vw,4.1rem)] font-extrabold leading-[0.98] text-ink" data-reveal>
+          <h2 id="humans-title" className="text-[clamp(2.05rem,7vw,4.1rem)] leading-[0.98] text-ink" data-reveal>
             {h.t1}
             <br />
             <span className="text-brand">{h.t2}</span>
@@ -42,7 +42,7 @@ export function HumansDecide() {
                 >
                   <div>
                     <p className={`text-[0.8rem] font-semibold ${s.who}`}>{l.who}</p>
-                    <h3 className="mt-1.5 text-[1.35rem] font-extrabold tracking-[-0.03em] sm:mt-2 sm:text-[1.45rem]">{l.label}</h3>
+                    <h3 className="mt-1.5 text-[1.35rem] sm:mt-2 sm:text-[1.45rem]">{l.label}</h3>
                   </div>
                   <p className={`text-[0.95rem] leading-relaxed ${s.sub}`}>{l.detail}</p>
                 </li>

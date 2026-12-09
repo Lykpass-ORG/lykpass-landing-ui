@@ -68,6 +68,7 @@
   --color-line: var(--line);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
   --radius-panel: var(--radius-panel);
   --shadow-soft: var(--shadow-soft);
   --shadow-lift: var(--shadow-lift);
@@ -144,18 +145,24 @@ input {
   caret-color: var(--brand);
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display), system-ui, sans-serif;
-  text-wrap: balance;
-  /* A word longer than the line (German compounds on phones) breaks instead of overflowing. */
-  overflow-wrap: break-word;
-  letter-spacing: -0.035em;
+/* In the base layer so a utility (font-sans on a small heading) can override it. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), system-ui, sans-serif;
+    text-wrap-style: balance;
+    /* A word longer than the line (German compounds on phones) breaks instead of overflowing. */
+    overflow-wrap: break-word;
+    letter-spacing: 0;
+    font-weight: 600;
+    line-height: 1.05;
+    min-width: 0;
+  }
 }
 
 p {
-  text-wrap: pretty;
+  text-wrap-style: pretty;
 }
 
 /* German builds long compounds; hyphenate them properly rather than splitting mid-syllable. */

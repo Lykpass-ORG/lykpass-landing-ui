@@ -48,7 +48,7 @@ export function Organizers() {
     <section id="organizers" aria-labelledby="org-title" className="bg-tint py-20 sm:py-36">
       <div className="mx-auto max-w-[78rem] px-5 sm:px-8">
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-          <h2 id="org-title" className="text-[clamp(2.05rem,7vw,4.1rem)] font-extrabold leading-[0.98] text-ink" data-reveal>
+          <h2 id="org-title" className="text-[clamp(2.05rem,7vw,4.1rem)] leading-[0.98] text-ink" data-reveal>
             {o.tA} <span className="text-brand">{o.tB}</span>
             {o.tC}
           </h2>
@@ -90,7 +90,7 @@ export function Organizers() {
               </p>
               <p className="text-[0.8rem] text-mute">{o.sample}</p>
             </div>
-            <p className="mt-5 font-[family-name:var(--font-display)] text-[1.6rem] font-extrabold leading-tight tracking-[-0.03em] text-ink sm:text-[1.9rem]">
+            <p className="mt-5 font-[family-name:var(--font-display)] text-[1.6rem] leading-tight text-ink sm:text-[1.9rem]">
               {o.draftTitle}
             </p>
             <p className="mt-3 max-w-[38rem] text-[0.98rem] leading-relaxed text-mute sm:text-[1rem]">{o.draftBody}</p>
@@ -119,7 +119,7 @@ export function Organizers() {
           {/* Forecast */}
           <div className="min-w-0 rounded-[var(--radius-panel)] bg-surface p-5 shadow-soft sm:p-8 lg:col-span-7" data-reveal>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="text-[1.2rem] font-bold tracking-[-0.02em] text-ink sm:text-[1.25rem]">{o.fcTitle}</h3>
+              <h3 className="text-[1.2rem] text-ink sm:text-[1.25rem]">{o.fcTitle}</h3>
               <p className="text-[0.8rem] font-medium text-mute">{o.fcNote}</p>
             </div>
             <p className="tabular mt-1 text-[0.95rem] text-mute">
@@ -141,8 +141,8 @@ export function Organizers() {
             data-reveal
             style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
           >
-            <h3 className="text-[1.2rem] font-bold tracking-[-0.02em] sm:text-[1.25rem]">{o.priceTitle}</h3>
-            <p className="tabular mt-3 font-[family-name:var(--font-display)] text-[clamp(1.9rem,8vw,2.4rem)] font-extrabold leading-none tracking-[-0.03em] text-brand">
+            <h3 className="text-[1.2rem] sm:text-[1.25rem]">{o.priceTitle}</h3>
+            <p className="tabular mt-3 font-[family-name:var(--font-display)] text-[clamp(1.9rem,8vw,2.4rem)] leading-none text-brand">
               {o.priceRange}
             </p>
             <p className="mt-2 text-[0.9rem] text-mute-on-ink">{o.priceBasis}</p>
@@ -166,7 +166,7 @@ export function Organizers() {
             return (
               <li key={e.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties}>
                 <Icon className="h-6 w-6 text-brand" aria-hidden />
-                <h3 className="mt-4 text-[1.15rem] font-bold tracking-[-0.02em] text-ink sm:text-[1.2rem]">{e.title}</h3>
+                <h3 className="mt-4 text-[1.15rem] text-ink sm:text-[1.2rem]">{e.title}</h3>
                 <p className="mt-2 text-[1rem] leading-relaxed text-mute">{e.body}</p>
               </li>
             );

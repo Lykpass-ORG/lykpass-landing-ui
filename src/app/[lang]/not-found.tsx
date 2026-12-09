@@ -6,7 +6,7 @@ export default function NotFound() {
     <main className="grid min-h-[100svh] place-items-center bg-paper px-5 text-center">
       <div>
         <Logo className="justify-center" />
-        <h1 className="mt-10 text-[clamp(2.4rem,8vw,4.5rem)] font-extrabold leading-none text-ink">404</h1>
+        <h1 className="mt-10 text-[clamp(2.4rem,8vw,4.5rem)] leading-none text-ink">404</h1>
         <p className="mt-4 text-[1.05rem] text-mute">This page doesn’t exist.</p>
         <Link
           href="/"

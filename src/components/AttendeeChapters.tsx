@@ -98,7 +98,7 @@ export function AttendeeChapters() {
                     aria-label={`${i + 1} / ${chapters.length}`}
                     className="w-[82vw] max-w-[24rem] shrink-0 snap-center rounded-[var(--radius-panel)] bg-tint p-5 sm:p-6"
                   >
-                    <h3 className="text-[1.35rem] font-extrabold leading-[1.08] text-ink">{c.title}</h3>
+                    <h3 className="text-[1.35rem] leading-[1.08] text-ink">{c.title}</h3>
                     <p className="mt-2.5 text-[0.98rem] leading-relaxed text-mute">{c.body}</p>
                     <div className="mt-6">
                       <Phone className="max-w-[14.5rem]">
@@ -155,7 +155,7 @@ export function AttendeeChapters() {
                       }`}
                     />
                   </div>
-                  <h3 className="text-[clamp(1.6rem,3vw,2.3rem)] font-extrabold leading-[1.05] text-ink">{c.title}</h3>
+                  <h3 className="text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.05] text-ink">{c.title}</h3>
                   <p className="mt-4 text-[1.08rem] leading-relaxed text-mute">{c.body}</p>
                 </div>
               </div>

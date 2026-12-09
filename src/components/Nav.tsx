@@ -119,7 +119,7 @@ export function Nav() {
                 href={l.href}
                 tabIndex={open ? 0 : -1}
                 onClick={() => setOpen(false)}
-                className="block border-b border-white/10 py-4 font-[family-name:var(--font-display)] text-2xl font-bold tracking-[-0.03em]"
+                className="block border-b border-white/10 py-4 font-[family-name:var(--font-display)] text-2xl"
               >
                 {l.label}
               </a>
@@ -130,7 +130,7 @@ export function Nav() {
               <a
                 href={appHref}
                 tabIndex={open ? 0 : -1}
-                className="block border-b border-white/10 py-4 font-[family-name:var(--font-display)] text-2xl font-bold tracking-[-0.03em]"
+                className="block border-b border-white/10 py-4 font-[family-name:var(--font-display)] text-2xl"
               >
                 {t.nav.openApp}
               </a>

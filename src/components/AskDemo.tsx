@@ -61,7 +61,7 @@ export function AskDemo() {
       <div className={pinned ? "sticky top-0 flex h-screen items-center" : "py-20 sm:py-32"}>
         <div className="mx-auto grid w-full max-w-[78rem] gap-10 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="flex min-w-0 flex-col justify-center">
-            <h2 id="ask-title" className="text-[clamp(2.05rem,7vw,4.1rem)] font-extrabold leading-[0.98] text-ink" data-reveal>
+            <h2 id="ask-title" className="text-[clamp(2.05rem,7vw,4.1rem)] leading-[0.98] text-ink" data-reveal>
               {a.t1}
               <br />
               <span className="text-brand">{a.t2}</span>
@@ -86,7 +86,7 @@ export function AskDemo() {
                     >
                       {i + 1}
                     </span>
-                    <h3 className="text-[1.15rem] font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[1.25rem]">
+                    <h3 className="text-[1.15rem] leading-tight text-ink sm:text-[1.25rem]">
                       {s.title}
                     </h3>
                     <p className="mt-1.5 max-w-[30rem] text-[0.98rem] leading-relaxed text-mute sm:text-[1rem]">{s.body}</p>

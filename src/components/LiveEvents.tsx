@@ -29,7 +29,7 @@ export function LiveEvents() {
     <section id="live" aria-labelledby="live-title" className="on-ink bg-night py-20 text-white sm:py-36">
       <div className="mx-auto grid max-w-[78rem] items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <div className="min-w-0">
-          <h2 id="live-title" className="text-[clamp(2.05rem,7vw,4.1rem)] font-extrabold leading-[0.98]" data-reveal>
+          <h2 id="live-title" className="text-[clamp(2.05rem,7vw,4.1rem)] leading-[0.98]" data-reveal>
             {l.t1}
             <br />
             <span className="text-brand">{l.t2}</span>

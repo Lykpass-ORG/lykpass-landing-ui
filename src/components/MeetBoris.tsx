@@ -82,7 +82,7 @@ export function MeetBoris() {
 
         {/* Copy */}
         <div className="min-w-0">
-          <h2 id="boris-title" className="text-[clamp(2.05rem,7vw,4.1rem)] font-extrabold leading-[0.98] text-ink" data-reveal>
+          <h2 id="boris-title" className="text-[clamp(2.05rem,7vw,4.1rem)] leading-[0.98] text-ink" data-reveal>
             {b.t1}
             <br />
             <span className="text-brand">{b.t2}</span>
@@ -97,7 +97,7 @@ export function MeetBoris() {
               return (
                 <li key={s.title} data-reveal style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}>
                   <Icon className="h-5 w-5 text-brand" aria-hidden />
-                  <h3 className="mt-3 text-[1.08rem] font-bold tracking-[-0.02em] text-ink">{s.title}</h3>
+                  <h3 className="mt-3 text-[1.08rem] text-ink">{s.title}</h3>
                   <p className="mt-1.5 text-[0.95rem] leading-relaxed text-mute">{s.body}</p>
                 </li>
               );
