@@ -109,6 +109,7 @@ const es: Dictionary = {
     why: "Por qué",
     seats: "Hay plazas",
     sample: "Eventos de ejemplo, solo ilustrativos.",
+    scrollHint: "Sigue desplazándote",
   },
   boris: {
     name: "Boris",

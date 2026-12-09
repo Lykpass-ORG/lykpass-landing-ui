@@ -2,8 +2,8 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState } from "react";
-import { useMotionValueEvent, useScroll } from "motion/react";
-import { Building2, CalendarDays, Check, MapPin, Music2, Ticket, Wallet } from "lucide-react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
+import { Building2, CalendarDays, Check, ChevronDown, MapPin, Music2, Ticket, Wallet } from "lucide-react";
 import { Boris } from "./Boris";
 import stage from "../../public/images/festival-stage.jpg";
 import singer from "../../public/images/live-singer.jpg";
@@ -20,10 +20,10 @@ type Stage = { typed: number; chipCount: number; cardCount: number; stepIdx: num
 
 function stageAt(prog: number, queryLen: number, chips: number, events: number): Stage {
   return {
-    typed: Math.round(Math.min(1, prog / 0.26) * queryLen),
-    chipCount: Math.floor(Math.max(0, Math.min(1, (prog - 0.28) / 0.2)) * (chips + 0.99)),
-    cardCount: Math.floor(Math.max(0, Math.min(1, (prog - 0.5) / 0.32)) * (events + 0.99)),
-    stepIdx: prog < 0.28 ? 0 : prog < 0.5 ? 1 : 2,
+    typed: Math.round(Math.min(1, prog / 0.22) * queryLen),
+    chipCount: Math.floor(Math.max(0, Math.min(1, (prog - 0.24) / 0.16)) * (chips + 0.99)),
+    cardCount: Math.floor(Math.max(0, Math.min(1, (prog - 0.44) / 0.3)) * (events + 0.99)),
+    stepIdx: prog < 0.24 ? 0 : prog < 0.44 ? 1 : 2,
   };
 }
 
@@ -40,6 +40,8 @@ export function AskDemo() {
   const pinned = desktop && !reduce;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const at = (p: number) => stageAt(p, a.query.length, a.chips.length, a.events.length);
+  const barScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.02, 0.8, 0.92], [0, 1, 1, 0]);
   const [stage, setStage] = useState(() => at(1));
 
   // Re-render only when a visible step changes, not on every scroll frame.
@@ -49,6 +51,9 @@ export function AskDemo() {
     setStage((s) => (sameStage(s, next) ? s : next));
   });
 
+  // The pinned panel is already on screen while it is fixed, so it never blur-reveals: that read as a lagging page.
+  const reveal = pinned ? {} : { "data-reveal": true };
+
   const { typed, chipCount, cardCount, stepIdx } = pinned ? stage : at(1);
 
   return (
@@ -56,12 +61,12 @@ export function AskDemo() {
       ref={ref}
       id="how-it-works"
       aria-labelledby="ask-title"
-      className={`relative bg-paper ${pinned ? "h-[340vh]" : ""}`}
+      className={`ticket-bg bg-paper ${pinned ? "h-[230vh]" : ""}`}
     >
       <div className={pinned ? "sticky top-0 flex h-screen items-center" : "py-20 sm:py-32"}>
         <div className="mx-auto grid w-full max-w-[78rem] gap-10 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div className="flex min-w-0 flex-col justify-center">
-            <h2 id="ask-title" className="text-[clamp(2.05rem,7vw,4.1rem)] leading-[0.98] text-ink" data-reveal>
+            <h2 id="ask-title" className="text-[clamp(2.05rem,7vw,4.1rem)] leading-[0.98] text-ink" {...reveal}>
               {a.t1}
               <br />
               <span className="text-brand">{a.t2}</span>
@@ -72,9 +77,9 @@ export function AskDemo() {
                 return (
                   <li
                     key={s.title}
-                    data-reveal
+                    {...reveal}
                     style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
-                    className={`relative rounded-[20px] py-3.5 pl-11 pr-3 transition-[opacity,background-color] duration-700 ease-[var(--ease-out-expo)] sm:py-4 sm:pl-12 sm:pr-4 ${
+                    className={`relative rounded-[20px] py-3.5 pl-11 pr-3 transition-[opacity,background-color] duration-200 ease-out sm:py-4 sm:pl-12 sm:pr-4 ${
                       pinned ? (active ? "bg-tint opacity-100" : "opacity-45") : ""
                     }`}
                   >
@@ -97,7 +102,7 @@ export function AskDemo() {
           </div>
 
           {/* Demo stage */}
-          <div className="relative min-w-0" data-reveal>
+          <div className="relative min-w-0" {...reveal}>
             <div className="rounded-[var(--radius-panel)] bg-night p-2.5 shadow-lift ring-1 ring-white/5 sm:p-4">
               <div className="flex items-start gap-3 rounded-[20px] bg-surface px-4 py-3.5 sm:items-center sm:px-5 sm:py-4">
                 <Boris size={34} delay={-3} thinking={typed < a.query.length} className="-my-1" />
@@ -170,6 +175,21 @@ export function AskDemo() {
             </div>
           </div>
         </div>
+        {pinned && (
+          <>
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-line">
+              <motion.div className="h-full origin-left bg-brand" style={{ scaleX: barScale }} />
+            </div>
+            <motion.p
+              aria-hidden
+              style={{ opacity: hintOpacity }}
+              className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-col items-center gap-1 text-[0.8rem] font-medium text-mute"
+            >
+              {a.scrollHint}
+              <ChevronDown className="h-4 w-4 animate-bounce text-brand" />
+            </motion.p>
+          </>
+        )}
       </div>
     </section>
   );

@@ -43,7 +43,7 @@ export function MeetBoris() {
   const b = t.boris;
 
   return (
-    <section id="boris" aria-labelledby="boris-title" className="bg-paper py-20 sm:py-32">
+    <section id="boris" aria-labelledby="boris-title" className="ticket-bg bg-paper py-20 sm:py-32">
       <div className="mx-auto grid max-w-[78rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         {/* Stage */}
         <div className="on-ink relative min-w-0" data-reveal>

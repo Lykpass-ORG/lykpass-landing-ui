@@ -170,6 +170,59 @@ p {
   hyphens: auto;
 }
 
+/*
+  Ticket-stub perforation: a dashed tear line runs down the right-hand margin of each light section,
+  with a stub number beside it, so the page reads as one long ticket. Decorative only: it sits behind
+  the content, ignores the pointer, and the stub number is hidden where the margin is too narrow.
+*/
+body {
+  counter-reset: stub;
+}
+.ticket-bg {
+  position: relative;
+  isolation: isolate;
+  counter-increment: stub;
+}
+.ticket-bg::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  right: max(10px, calc((100% - 78rem) / 2 - 30px));
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--brand) 0 4px, transparent 4px 11px);
+  opacity: 0.4;
+  pointer-events: none;
+}
+.ticket-bg::after {
+  content: "ADMIT ONE \00b7  No. " counter(stub, decimal-leading-zero);
+  position: absolute;
+  z-index: -1;
+  top: 7rem;
+  right: max(14px, calc((100% - 78rem) / 2 - 30px));
+  transform: translateX(100%) rotate(90deg);
+  transform-origin: top left;
+  white-space: nowrap;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  color: var(--brand-ink);
+  opacity: 0.55;
+  pointer-events: none;
+}
+@media (max-width: 1279px) {
+  .ticket-bg::after {
+    display: none;
+  }
+}
+@media (max-width: 639px) {
+  .ticket-bg::before {
+    right: 6px;
+    opacity: 0.3;
+  }
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
 }

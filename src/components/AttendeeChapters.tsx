@@ -66,7 +66,7 @@ export function AttendeeChapters() {
   };
 
   return (
-    <section aria-labelledby="attendee-title" className="overflow-x-clip bg-paper py-20 sm:py-36">
+    <section aria-labelledby="attendee-title" className="ticket-bg overflow-x-clip bg-paper py-20 sm:py-36">
       <div className="mx-auto max-w-[78rem] px-5 sm:px-8">
         <h2
           id="attendee-title"

@@ -107,6 +107,7 @@ const en = {
     why: "Why this",
     seats: "Seats open",
     sample: "Sample events, shown for illustration.",
+    scrollHint: "Keep scrolling",
   },
   boris: {
     name: "Boris",

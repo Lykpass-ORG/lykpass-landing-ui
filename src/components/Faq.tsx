@@ -7,7 +7,7 @@ export function Faq() {
   const { t } = useI18n();
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-paper pb-20 sm:pb-36">
+    <section id="faq" aria-labelledby="faq-title" className="ticket-bg bg-paper pb-20 sm:pb-36">
       <div className="mx-auto grid max-w-[78rem] gap-8 px-5 sm:gap-12 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div>
           <h2

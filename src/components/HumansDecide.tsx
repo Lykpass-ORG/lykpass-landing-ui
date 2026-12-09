@@ -16,7 +16,7 @@ export function HumansDecide() {
   const h = t.humans;
 
   return (
-    <section aria-labelledby="humans-title" className="bg-paper py-20 sm:py-36">
+    <section aria-labelledby="humans-title" className="ticket-bg bg-paper py-20 sm:py-36">
       <div className="mx-auto max-w-[78rem] px-5 sm:px-8">
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-2 lg:items-end">
           <h2 id="humans-title" className="text-[clamp(2.05rem,7vw,4.1rem)] leading-[0.98] text-ink" data-reveal>

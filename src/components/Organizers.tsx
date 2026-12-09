@@ -45,7 +45,7 @@ export function Organizers() {
   const o = t.org;
 
   return (
-    <section id="organizers" aria-labelledby="org-title" className="bg-tint py-20 sm:py-36">
+    <section id="organizers" aria-labelledby="org-title" className="ticket-bg bg-tint py-20 sm:py-36">
       <div className="mx-auto max-w-[78rem] px-5 sm:px-8">
         <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <h2 id="org-title" className="text-[clamp(2.05rem,7vw,4.1rem)] leading-[0.98] text-ink" data-reveal>
