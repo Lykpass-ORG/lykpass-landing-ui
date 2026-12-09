@@ -58,7 +58,6 @@ export function Footer() {
       </div>
       <div className="mx-auto flex max-w-[78rem] flex-col gap-2 border-t border-line px-5 py-6 text-[0.82rem] text-mute sm:flex-row sm:justify-between sm:px-8">
         <p>© 2026 Lykpass. {t.footer.rights}</p>
-        <p>{t.footer.photos}</p>
       </div>
     </footer>
   );

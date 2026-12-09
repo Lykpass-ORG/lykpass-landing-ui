@@ -348,7 +348,6 @@ const fr: Dictionary = {
     findEvents: "Trouver des événements",
     createEvent: "Créer un événement",
     rights: "Tous droits réservés.",
-    photos: "Photos via Unsplash.",
   },
 };
 

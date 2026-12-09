@@ -39,7 +39,6 @@ Behavior:
 ## Content notes
 
 - Every event, price, forecast and ticket shown in the page's product demos is sample data and is labelled as such on the page.
-- Photography is from Unsplash (Unsplash License). Each file in `public/images` has its source URL embedded in its metadata.
 
 ## Boris, the AI assistant
 

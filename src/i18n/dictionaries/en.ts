@@ -346,7 +346,6 @@ const en = {
     findEvents: "Find events",
     createEvent: "Create an event",
     rights: "All rights reserved.",
-    photos: "Photography via Unsplash.",
   },
 };
 
