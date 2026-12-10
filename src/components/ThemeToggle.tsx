@@ -31,9 +31,14 @@ function subscribe(cb: () => void) {
 
 function apply(theme: Theme, persist: boolean) {
   const root = document.documentElement;
-  root.classList.add("theme-fade");
+  // Swap in one frame: every colour changes at once, with transitions off (except the icon),
+  // so nothing fades on its own schedule and the page never blinks.
+  const freeze = document.createElement("style");
+  freeze.textContent = "*:not(.keep-transition),*::before,*::after{transition:none!important}";
+  document.head.appendChild(freeze);
   root.dataset.theme = theme;
-  window.setTimeout(() => root.classList.remove("theme-fade"), 500);
+  void getComputedStyle(root).color;
+  requestAnimationFrame(() => requestAnimationFrame(() => freeze.remove()));
   if (persist) {
     try {
       localStorage.setItem("theme", theme);
