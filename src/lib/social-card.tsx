@@ -10,6 +10,7 @@ export const cardSize = { width: 1200, height: 630 };
 const C = {
   paper: "#f6f3ec",
   surface: "#fdfbf7",
+  tint: "#ece7dc",
   ink: "#0e2622",
   brand: "#ff5709",
   mute: "#55625d",
@@ -93,6 +94,55 @@ function CodePicture({ size }: { size: number }) {
   );
 }
 
+// Boris is drawn 48 wide; his party hat reaches 16 above the head.
+const BORIS = { width: 96, hat: 32, row: 92 };
+
+/** Boris, the AI assistant, as components/Boris.tsx draws him, held still. */
+function BorisPicture() {
+  return (
+    <svg width={BORIS.width} height={(BORIS.width * 64) / 48} viewBox="0 -16 48 64">
+      <defs>
+        <radialGradient id="skin" cx="38%" cy="30%" r="78%">
+          <stop offset="0%" stopColor="#ff9a5c" />
+          <stop offset="48%" stopColor="#ff5f14" />
+          <stop offset="100%" stopColor="#d93f00" />
+        </radialGradient>
+        <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#fff" stopOpacity=".55" />
+          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <linearGradient id="hat" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#1d4a42" />
+          <stop offset="55%" stopColor="#0e2622" />
+          <stop offset="100%" stopColor="#081a17" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="24" cy="46.6" rx="12.5" ry="1.4" fill="#0e2622" fillOpacity=".16" />
+      <path d="M24 4.5C35.2 4.5 43.6 15.6 43.6 27.4C43.6 38.2 35.2 45 24 45C12.8 45 4.4 38.2 4.4 27.4C4.4 15.6 12.8 4.5 24 4.5Z" fill="url(#skin)" />
+      <path d="M9.2 35.6C12.4 40.6 17.6 43.2 24 43.2C30.4 43.2 35.6 40.6 38.8 35.6" fill="none" stroke="#ffb07a" strokeOpacity=".45" strokeWidth="1.1" strokeLinecap="round" />
+      <ellipse cx="17.2" cy="12.6" rx="6.6" ry="3.6" fill="url(#sheen)" transform="rotate(-24 17.2 12.6)" />
+      <g transform="translate(1.6 0) rotate(-14 24 7)">
+        <path d="M16.4 7.3L24 -11.4L31.6 7.3Q24 9.8 16.4 7.3Z" fill="url(#hat)" />
+        <circle cx="21.4" cy="-0.6" r="1.35" fill="#ff8a52" />
+        <circle cx="26.2" cy="2.8" r="1.25" fill="#fff2ea" />
+        <circle cx="24" cy="-5.6" r="1.05" fill="#fff2ea" />
+        <circle cx="19.8" cy="4.6" r="1.1" fill="#ffb07a" />
+        <circle cx="25.6" cy="-2.6" r=".9" fill="#ff8a52" />
+        <path d="M16.2 7.1Q24 9.9 31.8 7.1" fill="none" stroke="#ffe0cd" strokeWidth="2.3" strokeLinecap="round" />
+        <circle cx="24" cy="-12.3" r="3" fill="#fff2ea" />
+        <circle cx="24.9" cy="-11.5" r="1.6" fill="#ffd2b8" fillOpacity=".8" />
+      </g>
+      <ellipse cx="11.6" cy="31.4" rx="2.9" ry="1.7" fill="#c42f00" fillOpacity=".32" />
+      <ellipse cx="36.4" cy="31.4" rx="2.9" ry="1.7" fill="#c42f00" fillOpacity=".32" />
+      <rect x="15" y="19.6" width="5.2" height="10.8" rx="2.6" fill="#0e2622" />
+      <rect x="27.8" y="19.6" width="5.2" height="10.8" rx="2.6" fill="#0e2622" />
+      <circle cx="16.8" cy="21.9" r="1.15" fill="#fff" />
+      <circle cx="29.6" cy="21.9" r="1.15" fill="#fff" />
+      <path d="M20.4 34.6Q24 37.6 27.6 34.6" fill="none" stroke="#0e2622" strokeWidth="1.9" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** A half circle bitten out of the ticket's edge where the perforation meets it. */
 function Notch({ top }: { top: boolean }) {
   return (
@@ -113,15 +163,15 @@ function Notch({ top }: { top: boolean }) {
 
 /**
  * The share card for Open Graph and Twitter, in the website's own design: a ticket on paper.
- * The message is on the ticket, in the page's language; past the perforation, the stub carries
- * the code and the stamp it gets at the door.
+ * The message is on the ticket, in the page's language, and Boris says hello from its corner; past
+ * the perforation, the stub carries the code and the stamp it gets at the door.
  */
 export async function renderSocialCard(t: Dictionary, host: string) {
   const a = await assets();
   // Fit the longest line to the column: Barlow Condensed SemiBold runs about 0.42em per character.
   const column = TICKET.width - STUB - PAD * 2;
   const longest = Math.max(t.hero.l1.length, t.hero.l2.length, t.hero.l3.length + 1.5);
-  const headline = Math.round(Math.max(64, Math.min(96, column / (longest * 0.42))));
+  const headline = Math.round(Math.max(64, Math.min(88, column / (longest * 0.42))));
   const stamp = t.hero.stamp.toUpperCase();
 
   return new ImageResponse(
@@ -152,9 +202,23 @@ export async function renderSocialCard(t: Dictionary, host: string) {
         >
           {/* The ticket: who we are and what we do */}
           <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", flex: 1, padding: PAD }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: BORIS.row }}>
               <Wordmark height={50} />
-              <span style={{ fontFamily: "Geist Mono", fontSize: 17, letterSpacing: 1.5, color: C.mute }}>EN · FR · DE · ES</span>
+              {/* Boris introduces himself, as on his own page; the languages we speak are under his words. */}
+              <div style={{ display: "flex", alignItems: "center" }}>
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 9 }}>
+                  <div style={{ display: "flex", position: "relative", padding: "5px 18px 9px", borderRadius: 12, background: C.tint }}>
+                    <span style={{ fontFamily: "Barlow Condensed", fontSize: 32, lineHeight: 1 }}>{t.boris.page.hello}</span>
+                    <div style={{ position: "absolute", right: -6, top: 17, width: 14, height: 14, borderRadius: 3, background: C.tint, transform: "rotate(45deg)", display: "flex" }} />
+                  </div>
+                  <span style={{ fontFamily: "Geist Mono", fontSize: 14, letterSpacing: 1, color: C.mute }}>{t.boris.page.helloMeta.toUpperCase()}</span>
+                </div>
+                <div style={{ display: "flex", position: "relative", width: BORIS.width, height: BORIS.row, marginLeft: 16 }}>
+                  <div style={{ display: "flex", position: "absolute", left: 0, top: -BORIS.hat - 2 }}>
+                    <BorisPicture />
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
