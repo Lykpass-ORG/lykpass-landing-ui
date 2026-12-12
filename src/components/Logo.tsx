@@ -13,7 +13,7 @@ export function Logo({ className = "", tone = "ink" }: Props) {
         viewBox={LOGO_VIEWBOX}
         role="img"
         aria-label="Lykpass"
-        className={`h-10 w-auto ${tone === "paper" ? "text-white" : "text-ink"}`}
+        className={`h-9 w-auto ${tone === "paper" ? "text-white" : "text-ink"}`}
       >
         {LOGO_LYK.map((d) => (
           <path key={d.slice(0, 16)} d={d} fill="currentColor" />

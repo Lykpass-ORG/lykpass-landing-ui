@@ -3,7 +3,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { cardSize, renderSocialCard } from "@/lib/social-card";
 import { site } from "@/lib/site";
 
-export const alt = "Lykpass: say what you feel like doing, get a real ticket. AI event discovery and ticketing.";
+export const alt = "Lykpass: find the event, get the ticket, walk right in. Event tickets, sold simply.";
 export const size = cardSize;
 export const contentType = "image/png";
 

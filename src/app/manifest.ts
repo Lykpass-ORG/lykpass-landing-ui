@@ -5,10 +5,10 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.name,
     short_name: site.name,
-    description: "AI-native event discovery and ticketing.",
+    description: "Event tickets, sold simply.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
+    background_color: "#f6f3ec",
     theme_color: "#0e2622",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },

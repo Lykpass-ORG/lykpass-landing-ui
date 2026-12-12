@@ -37,18 +37,20 @@ AI chooses, ranks, explains, drafts and flags — the database decides what is t
 - Organizer: describe-to-draft event creation, demand/sales forecast with confidence range, attendance prediction, pricing suggestions with shown comparables, marketing copy and segment suggestions — organizer approves every publish and send.
 - Trust: AI moderation triage and fraud scoring feed human review; AI never bans users, holds funds, approves refunds or publishes on its own.
 - Fallback: if AI is unavailable, standard keyword/filter search still works.
-- Launch state: pre-launch. Primary CTA is waitlist / early access email capture. No app-store badges until live.
+- Launch state (revised 2026-12-12): the web app is live at app.lykpass.com with the attendee side, the organizer side and events complete. The website shows that product as it is, with real screenshots filled with sample data, and every CTA opens the app ("Find events", "Create your event"). The waitlist is gone. No app-store badges until the mobile apps are live.
 
 ## Brand Commitments
 
 - Name: Lykpass. Lykpass uses its own brand; Eventbrite informs workflow only, never the look.
 - User-binding visual constraint (revised 2026-11-27): Pantone Orange #FF5709 + white, plus one additional color chosen for a mature, aesthetic result (implemented as deep green-black #0E2622). Replaces the earlier purple + white brief.
 - Motion: smooth scroll with scroll-driven animations (user referenced vayloe.com for feel).
+- Design system (revised 2026-12-12): the website uses the app's own system, "ticket stock" (paper #F6F3EC, ink #0E2622, orange #FF5709, Barlow Condensed / Geist / Geist Mono, the perforation as signature), in light and dark.
+- Languages: English, French, German and Spanish, on every page and in every screenshot.
 - Must not look AI-generated or templated.
 
 ## Evidence on Hand
 
-None. No user numbers, partner logos, testimonials, city lists or press. Future work must not fabricate any of these. Product demonstrations (mocked UI of real flows) and the grounding promise carry the proof.
+No user numbers, partner logos, testimonials or press: future work must not fabricate any of these. What we can show is the product itself (real screenshots of the app with sample data, labelled as such) and what the API states: the countries Lykpass is open in, the payment partners, the terms and the help center.
 
 ## Product Principles
 

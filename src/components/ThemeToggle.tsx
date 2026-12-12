@@ -47,7 +47,7 @@ function apply(theme: Theme, persist: boolean) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-export function ThemeToggle({ onInk = false }: { onInk?: boolean }) {
+export function ThemeToggle() {
   const { t } = useI18n();
   const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
   const dark = theme === "dark";
@@ -58,9 +58,7 @@ export function ThemeToggle({ onInk = false }: { onInk?: boolean }) {
       onClick={() => apply(dark ? "light" : "dark", true)}
       aria-label={dark ? t.nav.toLight : t.nav.toDark}
       title={dark ? t.nav.toLight : t.nav.toDark}
-      className={`relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full transition-colors duration-300 ${
-        onInk ? "bg-white/10 text-white hover:bg-white/20" : "bg-tint text-ink hover:bg-tint-2"
-      }`}
+      className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-ctl text-ink transition-colors duration-150 hover:bg-tint"
     >
       <Sun
         aria-hidden

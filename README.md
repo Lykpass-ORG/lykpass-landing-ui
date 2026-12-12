@@ -1,8 +1,20 @@
 # lykpass-landing-ui
 
-Marketing landing page for Lykpass, the AI-native event discovery and ticketing platform.
+The public website for Lykpass (lykpass.com): what the product does for people going out and for
+organizers, with the help center and the legal pages. The app itself is `lykpass-client`
+(app.lykpass.com); every button here leads into it.
 
-Built with Next.js (App Router), Tailwind CSS v4, Lenis smooth scroll and Motion for scroll-linked animation.
+Next.js (App Router), Tailwind CSS v4, Lenis smooth scroll. English, French, German and Spanish; light and dark.
+
+## Pages
+
+| Address | What it is |
+| --- | --- |
+| `/[lang]` | Home: the attendee flow, the organizer tools, where Lykpass is open, FAQ |
+| `/[lang]/attendees` | Everything for people going out |
+| `/[lang]/organizers` | Everything for organizers, and what it costs |
+| `/[lang]/help` | The help center, searchable (read from the API) |
+| `/[lang]/terms`, `/[lang]/privacy` | The legal documents in force (read from the API) |
 
 ## Run it
 
@@ -17,32 +29,41 @@ npm run build && npm start
 Copy `.env.example` to `.env.local` (and set the same variables in your host, e.g. Vercel).
 
 - `NEXT_PUBLIC_SITE_URL`: the production origin used for canonical URLs, the sitemap, robots.txt, hreflang, Open Graph and JSON-LD. Defaults to `https://lykpass.com`.
+- `NEXT_PUBLIC_APP_URL`: the web app every button opens. Defaults to `https://app.lykpass.com`.
+- `NEXT_PUBLIC_API_URL`: the Lykpass API (`…/api/v1`), the same one the app uses. The terms, the privacy policy,
+  the help center and the list of countries are read from it on the server and cached (`src/lib/api.ts`), so
+  the website never keeps its own copy of them. Without it, or while the API is down, the legal pages point to
+  the app, the help page shows the short FAQ from the dictionary, and the countries block shows no number.
 
-### Waitlist (Resend)
+## Design
 
-The early-access forms post to the server action in `src/app/actions.ts`, which saves each signup as a Resend contact (`src/lib/waitlist.ts`).
+The website wears the app's design system ("ticket stock", `lykpass-client/app/assets/css/main.css`): the
+same paper, ink and orange, the same radii, Barlow Condensed for display, Geist for text, Geist Mono for the
+small printed labels, and the ticket's perforation as the signature. Tokens and our own classes are in
+`src/app/globals.css`; classes of ours live in `@layer components` so a Tailwind utility always wins.
 
-1. Create a **full-access** API key at [resend.com/api-keys](https://resend.com/api-keys) (contacts are not available to sending-only keys) and set `RESEND_API_KEY`.
-2. Run the one-time setup. It creates the contact properties the form writes (`waitlist_role`, `locale`, `signup_source`) and a "Waitlist" segment, then prints its id:
-   ```bash
-   npm run resend:setup
-   ```
-3. Set `RESEND_SEGMENT_ID` to the printed id.
-4. Optional: set `RESEND_FROM_EMAIL` (e.g. `Lykpass <hello@lykpass.com>`) on a domain verified in Resend to send new signups a short confirmation email in their language.
+## Screenshots
 
-Behavior:
-- Each contact records whether they go to or run events, and their language, so invites can go out in the right language.
-- Signing up twice is treated as success: the existing contact is updated rather than duplicated, and no second confirmation is sent.
-- A hidden honeypot field quietly drops simple bots.
-- Without `RESEND_API_KEY`, development signups are logged and skipped; in production the visitor sees a "try again" message and the server logs the cause.
+Every product picture is a real screenshot of the app, filled with sample data, in both themes and all four
+languages: `public/shots/<name>-<light|dark>-<lang>.webp`. `src/components/Shot.tsx` shows the one that
+matches the page. To retake them after the app changes:
+
+```bash
+npm run screenshots
+```
+
+See `scripts/screenshots/README.md`. It runs the app against a small fake API on this machine: no real API,
+no database, nothing to sign in to. A new shot is one line in `capture.mjs` and one name in `src/lib/shots.ts`.
 
 ## Content notes
 
-- Every event, price, forecast and ticket shown in the page's product demos is sample data and is labelled as such on the page.
+- Every event, organizer, price and ticket in the screenshots is sample data, and the page says so.
+- Text is in `src/i18n/dictionaries/{en,fr,de,es}.ts`; `en.ts` is the source and the others must have the same keys (the types enforce it).
+- No numbers, logos or quotes we can't stand behind: the count of countries comes from the API.
 
 ## Boris, the AI assistant
 
-Boris is the character that marks AI in Lykpass: a shaded, egg-shaped orange head with pill eyes, a smile, a little blush and a polka-dot party hat. It turns its head left and right now and then, looks around, blinks and grins, its hat wobbles, and every so often it blows a party blower.
+Boris is the character that marks AI in Lykpass: a shaded, egg-shaped orange head with pill eyes, a smile, a little blush and a polka-dot party hat.
 
-- In the app code: `src/components/Boris.tsx` (`thinking` makes the eyes dart while Boris is "typing"; `track` makes them follow the pointer; `grounded` adds a bob and a ground shadow; `delay` keeps several copies of Boris out of sync). Animations live in `globals.css` under `.boris-*` and stop for reduced-motion users.
-- Standalone files: `public/brand/boris.svg` (self-animating: turns, looks around, blinks, grins, wobbles its hat and blows its party blower anywhere SVG animation plays) and `public/brand/boris-static.svg`.
+- In the code: `src/components/Boris.tsx` (`thinking`, `track`, `grounded`, `delay`). Animations live in `globals.css` under `.boris-*` and stop for reduced-motion users.
+- Standalone files: `public/brand/boris.svg` (self-animating) and `public/brand/boris-static.svg`.

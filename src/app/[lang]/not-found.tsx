@@ -1,20 +1,22 @@
+"use client";
+
 import Link from "next/link";
-import { Logo } from "@/components/Logo";
+import { Boris } from "@/components/Boris";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function NotFound() {
+  const { t, locale } = useI18n();
   return (
-    <main className="grid min-h-[100svh] place-items-center bg-paper px-5 text-center">
+    <section className="grid min-h-[100svh] place-items-center px-5 pb-16 pt-28 text-center">
       <div>
-        <Logo className="justify-center" />
-        <h1 className="mt-10 text-[clamp(2.4rem,8vw,4.5rem)] leading-none text-ink">404</h1>
-        <p className="mt-4 text-[1.05rem] text-mute">This page doesn’t exist.</p>
-        <Link
-          href="/"
-          className="mt-8 inline-flex rounded-full bg-brand px-6 py-3 font-semibold text-on-brand transition-colors hover:bg-brand-deep"
-        >
-          Lykpass
+        <Boris size={88} grounded className="mx-auto" />
+        <p className="meta mt-8">404</p>
+        <h1 className="mx-auto mt-3 max-w-[14ch] text-[clamp(2.6rem,8vw,5rem)] leading-[0.95]">{t.notFound.title}</h1>
+        <p className="mt-4 text-[1.05rem] text-mute">{t.notFound.body}</p>
+        <Link href={`/${locale}`} className="btn btn-brand btn-lg mt-8">
+          {t.notFound.cta}
         </Link>
       </div>
-    </main>
+    </section>
   );
 }

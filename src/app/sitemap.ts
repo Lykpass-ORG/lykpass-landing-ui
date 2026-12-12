@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
-import { site } from "@/lib/site";
+import { pages, site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(locales.map((l) => [l, `${site.url}/${l}`]));
-  return locales.map((l) => ({
-    url: `${site.url}/${l}`,
-    changeFrequency: "weekly",
-    priority: l === "en" ? 1 : 0.9,
-    alternates: { languages },
-    images: [`${site.url}/${l}/opengraph-image`],
-  }));
+  return pages.flatMap((path) => {
+    const languages = Object.fromEntries(locales.map((l) => [l, `${site.url}/${l}${path}`]));
+    return locales.map((l) => ({
+      url: `${site.url}/${l}${path}`,
+      changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
+      priority: path === "" ? (l === "en" ? 1 : 0.9) : path === "/terms" || path === "/privacy" ? 0.3 : 0.7,
+      alternates: { languages },
+      ...(path === "" ? { images: [`${site.url}/${l}/opengraph-image`] } : {}),
+    }));
+  });
 }

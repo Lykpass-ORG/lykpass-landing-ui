@@ -177,7 +177,7 @@ export async function renderSocialCard(t: Dictionary, host: string) {
                 fontSize: 22,
               }}
             >
-              {t.nav.cta}
+              {t.common.findEvents}
             </span>
             <span>{host}</span>
           </div>
@@ -240,13 +240,13 @@ export async function renderSocialCard(t: Dictionary, host: string) {
               }}
             >
               <BorisStill size={40} />
-              <span style={{ display: "flex", flex: 1 }}>{t.hero.queries[0]}</span>
+              <span style={{ display: "flex", flex: 1 }}>{t.card.bar}</span>
             </div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 20, padding: "14px 10px 4px", fontSize: 18 }}>
-              <span style={{ display: "flex", flexShrink: 0, color: "#4d5e59" }}>{t.hero.matches}</span>
+              <span style={{ display: "flex", flexShrink: 0, color: "#4d5e59" }}>{t.card.left}</span>
               <span style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600, textAlign: "right" }}>
                 <span style={{ width: 10, height: 10, flexShrink: 0, borderRadius: 99, background: C.brand }} />
-                {t.hero.checked}
+                {t.card.right}
               </span>
             </div>
           </div>

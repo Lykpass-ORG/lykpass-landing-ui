@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import { I18nProvider } from "@/i18n/I18nProvider";
 import { getDictionary } from "@/i18n/dictionaries";
 import { hasLocale, localeMeta, locales } from "@/i18n/config";
@@ -69,8 +71,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c1715" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1513" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -106,8 +108,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       {
         "@type": "SoftwareApplication",
         name: site.name,
-        applicationCategory: "LifestyleApplication",
-        operatingSystem: "Web, iOS, Android",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
         description: t.meta.description,
         inLanguage: lang,
         publisher: { "@id": `${site.url}/#organization` },
@@ -127,7 +129,15 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body>
         <SmoothScroll />
         <I18nProvider t={t} locale={lang}>
-          {children}
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-ctl focus:bg-surface focus:px-5 focus:py-3 focus:font-medium focus:text-ink focus:shadow-lift"
+          >
+            {t.nav.skip}
+          </a>
+          <Nav />
+          <main id="main">{children}</main>
+          <Footer />
         </I18nProvider>
       </body>
     </html>

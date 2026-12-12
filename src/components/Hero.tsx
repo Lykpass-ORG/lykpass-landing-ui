@@ -1,94 +1,80 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { BrowserFrame, PhoneFrame } from "./Frames";
+import { Drift } from "./Drift";
+import { Shot } from "./Shot";
+import type { Dictionary } from "@/i18n/dictionaries";
+import type { Locale } from "@/i18n/config";
+import { appLink } from "@/lib/site";
 
-import Image from "next/image";
-import { useRef } from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { Boris } from "./Boris";
-import heroImg from "../../public/images/crowd-golden.jpg";
-import { WaitlistForm } from "./WaitlistForm";
-import { TypedQuery } from "./TypedQuery";
-import { useI18n } from "@/i18n/I18nProvider";
-import { useMedia } from "@/lib/useMedia";
+/** Dashed dividers of the facts strip: two columns on phones, four from laptops up. */
+const cell = [
+  "",
+  "border-l-[1.5px]",
+  "border-t-[1.5px] lg:border-l-[1.5px] lg:border-t-0",
+  "border-l-[1.5px] border-t-[1.5px] lg:border-t-0",
+];
 
-export function Hero() {
-  const { t } = useI18n();
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const desktop = useMedia("(min-width: 1024px)");
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.2]);
-  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "-16%"]);
-  const fade = useTransform(scrollYProgress, [0.2, 0.85], [1, 0]);
+export function Hero({ t, locale }: { t: Dictionary; locale: Locale }) {
+  // The headline is as large as its longest line allows in its column, in every language.
+  const longest = Math.max(t.hero.l1.length, t.hero.l2.length, t.hero.l3.length + 1);
+  const fontSize = `min(6.6rem, calc(100cqi / ${(longest * 0.435).toFixed(2)}))`;
 
   return (
-    <section
-      ref={ref}
-      id="top"
-      aria-labelledby="hero-title"
-      className="on-ink relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-night text-white"
-    >
-      <motion.div
-        className="absolute inset-0 -z-10 will-change-transform"
-        style={reduce ? undefined : { scale: imgScale, y: imgY }}
-      >
-        <Image
-          src={heroImg}
-          alt={t.hero.imgAlt}
-          fill
-          priority
-          placeholder="blur"
-          sizes="100vw"
-          className="object-cover object-[50%_40%]"
-        />
-      </motion.div>
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,17,15,0.92)_0%,rgba(8,17,15,0.7)_40%,rgba(8,17,15,0.15)_78%),linear-gradient(0deg,rgba(8,17,15,0.9)_0%,rgba(8,17,15,0)_50%)]"
-      />
-
-      {/* Copy only drifts and fades on desktop; on phones it stays put so the hero never looks empty. */}
-      <motion.div
-        style={reduce || !desktop ? undefined : { y: copyY, opacity: fade }}
-        className="mx-auto grid w-full max-w-[78rem] gap-10 px-5 pb-10 pt-28 sm:px-8 sm:pb-16 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:pb-20 xl:gap-16"
-      >
-        <div className="min-w-0">
-          <h1
-            id="hero-title"
-            className="hero-rise text-[clamp(1.9rem,min(10.2vw,11.5vh),6rem)] font-extrabold leading-[0.98] sm:leading-[0.92]"
-          >
-            {t.hero.l1}
-            <br /> {t.hero.l2}
-            <br />
-            <span className="text-brand">{t.hero.l3}</span>
+    <section aria-labelledby="hero-title" className="relative overflow-hidden pt-16">
+      <div className="mx-auto grid max-w-[82rem] items-center gap-14 px-5 pb-14 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pb-20 lg:pt-20">
+        <div className="@container min-w-0">
+          <p className="hero-rise meta uppercase tracking-[0.1em]">Lykpass · {t.where.languages}</p>
+          <h1 id="hero-title" className="hero-rise mt-5 leading-[0.92]" style={{ fontSize, ["--d" as string]: "60ms" }}>
+            <span className="block">{t.hero.l1}</span>
+            <span className="block">{t.hero.l2}</span>
+            <span className="mt-[0.12em] inline-block -rotate-1 rounded-ctl bg-brand px-[0.16em] pb-[0.05em] text-on-brand">{t.hero.l3}</span>
           </h1>
-          <p
-            style={{ animationDelay: "0.18s" }}
-            className="hero-rise mt-5 max-w-[33rem] text-[1.05rem] leading-relaxed text-white/85 sm:mt-6 sm:text-[1.2rem]"
-          >
+          <p className="hero-rise mt-7 max-w-[34rem] text-[1.08rem] leading-relaxed text-mute sm:text-[1.2rem]" style={{ ["--d" as string]: "140ms" }}>
             {t.hero.sub}
           </p>
-          <div style={{ animationDelay: "0.32s" }} className="hero-rise mt-7 sm:mt-8">
-            <WaitlistForm />
+          <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ ["--d" as string]: "220ms" }}>
+            <a href={appLink("/events", locale)} className="btn btn-brand btn-lg btn-block-sm">
+              {t.common.findEvents}
+              <ArrowRight className="arrow h-4 w-4" aria-hidden />
+            </a>
+            <Link href={`/${locale}/organizers`} className="btn btn-outline btn-lg btn-block-sm">
+              {t.common.sellTickets}
+            </Link>
           </div>
+          <p className="hero-rise meta mt-4" style={{ ["--d" as string]: "280ms" }}>
+            {t.hero.note}
+          </p>
         </div>
 
-        <div style={{ animationDelay: "0.5s" }} className="hero-rise hidden lg:block" aria-hidden>
-          <div className="ml-auto max-w-[25rem] rounded-[var(--radius-panel)] bg-surface p-3 text-ink shadow-lift">
-            <div className="flex items-center gap-3.5 rounded-[20px] bg-tint px-4 pb-4 pt-6">
-              <Boris size={50} thinking className="-my-2" />
-              <TypedQuery lines={t.hero.queries} className="text-[1.02rem] font-medium" />
-            </div>
-            <div className="flex items-center justify-between px-3 pb-1 pt-3 text-sm text-mute">
-              <span>{t.hero.matches}</span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-ink">
-                <span className="h-2 w-2 rounded-full bg-brand" />
-                {t.hero.checked}
-              </span>
-            </div>
-          </div>
+        <div className="hero-rise relative pb-[10%] pl-[16%] sm:pl-[14%]" style={{ ["--d" as string]: "260ms" }}>
+          <BrowserFrame url="app.lykpass.com/organizer">
+            <Shot name="d-dashboard" locale={locale} alt={t.shots["d-dashboard"]} sizes="(min-width: 1024px) 46vw, 82vw" eager />
+          </BrowserFrame>
+          <Drift className="absolute bottom-0 left-0 w-[35%] sm:w-[30%]" from={18} to={-30}>
+            <PhoneFrame>
+              <Shot name="m-ticket" locale={locale} alt={t.shots["m-ticket"]} sizes="(min-width: 1024px) 15vw, 32vw" eager />
+            </PhoneFrame>
+            <span
+              aria-hidden
+              className="stamp absolute -right-[38%] top-[16%] rounded-ctl border-[3px] border-current px-2.5 py-0.5 font-[family-name:var(--font-display)] text-[clamp(1rem,2.4vw,1.7rem)] font-semibold uppercase tracking-[0.08em]"
+            >
+              {t.hero.stamp}
+            </span>
+          </Drift>
         </div>
-      </motion.div>
+      </div>
+
+      <div className="mx-auto max-w-[82rem] px-5 pb-16 sm:px-8 sm:pb-24">
+        <dl className="grid grid-cols-2 rounded-card border border-line bg-surface lg:grid-cols-4" data-reveal>
+          {t.hero.strip.map((s, i) => (
+            <div key={s.label} className={`min-w-0 border-dashed border-line-strong px-4 py-4 sm:px-6 sm:py-5 ${cell[i] ?? ""}`}>
+              <dt className="meta uppercase tracking-[0.08em]">{s.label}</dt>
+              <dd className="mt-1.5 font-[family-name:var(--font-display)] text-[1.35rem] font-semibold leading-[1.05] sm:text-[1.6rem]">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }
