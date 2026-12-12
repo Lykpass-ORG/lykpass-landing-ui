@@ -15,6 +15,10 @@ const fr: Dictionary = {
       title: "Pour les organisateurs",
       description: "Page d’événement, paiement, billets, check-in, codes promo, e-mails et virements au même endroit. Gratuit pour commencer.",
     },
+    boris: {
+      title: "Boris, l’assistant IA",
+      description: "Boris est l’assistant IA intégré à Lykpass. Il trouve des événements à partir de quelques mots, rédige pages d’événement et e-mails, et répond aux organisateurs à partir de leurs vrais chiffres. Chaque décision reste humaine.",
+    },
     help: {
       title: "Aide",
       description: "Des réponses sur les billets, les réservations de groupe, les remboursements, les événements en ligne, les paiements et la confidentialité sur Lykpass.",
@@ -25,6 +29,7 @@ const fr: Dictionary = {
   nav: {
     attendees: "Participants",
     organizers: "Organisateurs",
+    boris: "Boris",
     help: "Aide",
     signIn: "Se connecter",
     findEvents: "Trouver des événements",
@@ -79,7 +84,7 @@ const fr: Dictionary = {
       {
         tab: "Trouver",
         title: "Trouvez ce qui vaut le déplacement.",
-        body: "Cherchez par ville, date ou catégorie, ou tapez simplement quelques mots. Chaque page d’événement se lit dans votre langue.",
+        body: "Cherchez par ville, date ou catégorie, ou dites simplement à Boris ce qui vous fait envie. Chaque page d’événement se lit dans votre langue.",
       },
       {
         tab: "Choisir",
@@ -105,7 +110,7 @@ const fr: Dictionary = {
     body: "Créez votre événement, définissez vos billets et partagez le lien. Lykpass s’occupe du paiement, des billets, des rappels et des remboursements. À vous de faire vivre la soirée.",
     tabs: [
       { tab: "Tableau de bord", body: "Billets vendus, recettes et check-ins pour chaque événement, additionnés par devise." },
-      { tab: "Créer", body: "Du titre aux types de billets en un seul parcours. Enregistrez un brouillon, publiez quand c’est prêt." },
+      { tab: "Créer", body: "Décrivez-le en une phrase et Boris rédige la page, ou remplissez-la vous-même. Enregistrez un brouillon, publiez quand c’est prêt." },
       { tab: "Codes promo", body: "Un pourcentage de remise, un montant de remise ou des billets offerts pour un achat, avec les limites que vous fixez." },
       { tab: "Entrée", body: "Scannez les QR codes avec n’importe quel téléphone. Un billet ne passe qu’une fois, même avec deux scanners." },
       { tab: "Virements", body: "Vos recettes de billetterie versées sur votre compte bancaire, dans la devise de vente." },
@@ -164,6 +169,10 @@ const fr: Dictionary = {
       {
         q: "Comment les organisateurs sont-ils payés ?",
         a: "Les recettes de billetterie sont versées sur votre compte bancaire après l’événement, dans la devise de vente des billets. Configurer les virements demande une courte vérification d’identité.",
+      },
+      {
+        q: "Lykpass utilise-t-il l’IA ?",
+        a: "Oui, sous la forme d’un assistant appelé Boris. Il vous aide à trouver des événements, rédige des pages d’événement et des e-mails pour les organisateurs et répond à leurs questions à partir de vrais chiffres. Il ne peut rien acheter, publier, envoyer ni rembourser : chaque décision est prise par une personne.",
       },
       {
         q: "Quelles langues parle Lykpass ?",
@@ -264,7 +273,7 @@ const fr: Dictionary = {
     all: "Toutes les rubriques",
     empty: "Aucun résultat pour « {q} ». Essayez d’autres mots.",
     contactTitle: "Toujours pas de réponse ?",
-    contactBody: "Notre équipe d’assistance est dans l’application. Vous pouvez aussi nous écrire.",
+    contactBody: "Dans l’application, Boris répond tout de suite et une personne de l’assistance prend le relais quand il le faut. Vous pouvez aussi nous écrire.",
     contactCta: "Contacter l’assistance",
   },
   legal: {
@@ -281,6 +290,226 @@ const fr: Dictionary = {
     unavailableTitle: "Impossible de charger ce document pour le moment.",
     unavailableBody: "Il est toujours disponible dans l’application Lykpass.",
     open: "L’ouvrir dans l’application",
+  },
+  boris: {
+    eyebrow: "Boris · Assistant IA",
+    title: "Demandez à Boris.",
+    body: "Boris est l’assistant IA intégré à Lykpass. Dites-lui ce qui vous fait envie et il trouve la soirée. Décrivez votre événement en une phrase et il rédige la page. Demandez où en sont les ventes et il répond à partir de vos vrais chiffres. Il rédige et explique. Vous décidez.",
+    more: "Découvrir Boris",
+    alt: "Boris, l’assistant IA de Lykpass : un visage orange coiffé d’un chapeau de fête",
+    demo: {
+      label: "Un exemple de conversation avec Boris",
+      ai: "Assisté par IA",
+      thinking: "Boris réfléchit",
+      basedOn: "Source :",
+      understood: "Boris a compris :",
+      suggestions: "Questions suggérées",
+      sample: "Une conversation d’exemple, avec des événements d’exemple.",
+      sides: [
+        {
+          tab: "Vous sortez",
+          title: "Dites à Boris ce qui vous fait envie.",
+          body: "Quelques mots suffisent. Boris montre ce qu’il a compris et trouve les événements qui correspondent. Après la réservation, il retrouve votre billet et prépare une demande de remboursement, sur laquelle une personne décide.",
+          status: "Trouve des événements et consulte vos réservations",
+          note: "Boris peut se tromper. Les prix, les dates et vos billets viennent des données de Lykpass, pas de l’IA.",
+          asks: [
+            {
+              q: "De l’amapiano à Berlin ce week-end",
+              a: "",
+              tags: [
+                "Berlin",
+                "Ce week-end",
+                "Amapiano",
+              ],
+              event: "Sunbird Sessions : Berlin",
+              eventMeta: "sam. · 22:00 · Halle am Ufer",
+              basis: "",
+              action: "Voir l’événement",
+            },
+            {
+              q: "Où est mon billet ?",
+              a: "La réservation 7Q4MX2 est confirmée : 2 billets pour Sunbird Sessions : Berlin. Ils sont dans Mes billets et dans votre boîte mail.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "vos réservations",
+              action: "Ouvrir Mes billets",
+            },
+            {
+              q: "Je veux un remboursement",
+              a: "Je peux préparer la demande pour la réservation 7Q4MX2. Une personne l’examine : vous n’êtes pas remboursé automatiquement, et vos billets restent valides jusqu’à l’approbation.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "la politique de remboursement de l’événement",
+              action: "Préparer la demande",
+            }
+          ],
+        },
+        {
+          tab: "Vous organisez",
+          title: "Demandez à Boris où vous en êtes.",
+          body: "Boris lit vos événements, vos ventes et votre liste d’invités, et répond à partir de ces données en indiquant sa source. Il rédige aussi votre page d’événement et votre prochain e-mail. Vous relisez tout, et c’est vous qui appuyez sur le bouton.",
+          status: "Lit vos événements et vos ventes",
+          note: "Boris répond à partir de vos données et ne peut rien publier, envoyer ni modifier.",
+          asks: [
+            {
+              q: "Sunbird Sessions : Berlin affichera-t-il complet ?",
+              a: "Sunbird Sessions : Berlin : 319 billets vendus sur 480. J’en prévois entre 410 et 460 d’ici l’événement, environ 436 (confiance moyenne). C’est une estimation.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "prévision selon le rythme des ventes de Sunbird Sessions : Berlin",
+              action: "Voir la prévision",
+            },
+            {
+              q: "Quelle catégorie se vend le mieux ?",
+              a: "Standard pour Afrobeats sur la lagune est votre meilleure vente avec 874 billets.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "billets vendus par catégorie, classés",
+              action: "",
+            },
+            {
+              q: "Rédiger une campagne",
+              a: "Je peux rédiger objets, textes et audiences pour Sunbird Sessions : Berlin. Vous modifiez et validez chaque envoi.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "",
+              action: "Rédiger une campagne",
+            }
+          ],
+        }
+      ],
+    },
+    notes: {
+      attendees: {
+        title: "Vous ne savez pas quoi chercher ?",
+        body: "Dites à Boris ce qui vous fait envie. Il montre ce qu’il a compris et trouve les événements qui correspondent.",
+      },
+      organizers: {
+        title: "Pas le temps ?",
+        body: "Décrivez votre événement en une phrase et Boris rédige la page. Vous la modifiez et vous la publiez vous-même.",
+      }
+    },
+    page: {
+      title: "Voici Boris.",
+      sub: "L’assistant IA intégré à Lykpass. Il aide chacun à trouver sa soirée, et les organisateurs à remplir la leur. Boris rédige, explique et montre le chemin. Vous décidez.",
+      hello: "Bonjour, je suis Boris.",
+      helloMeta: "Assistant IA · EN · FR · DE · ES",
+      demoEyebrow: "En action",
+      demoTitle: "Posez-lui une question.",
+      doesEyebrow: "Ce que fait Boris",
+      doesTitle: "Un assistant, des deux côtés de l’entrée.",
+      going: {
+        title: "Quand vous sortez",
+        items: [
+          {
+            title: "Trouve votre soirée",
+            body: "Écrivez ce qui vous fait envie. Boris montre ce qu’il a compris, pour que vous puissiez le corriger.",
+          },
+          {
+            title: "Répond sur un événement",
+            body: "Demandez les prix, le parking ou la politique de remboursement. Il répond à partir de la page de l’événement et cite sa source.",
+          },
+          {
+            title: "Explique ses choix",
+            body: "Activez la personnalisation et Boris vous dit pourquoi chaque événement apparaît. Elle reste désactivée tant que vous ne l’activez pas.",
+          },
+          {
+            title: "Aide après la réservation",
+            body: "Il retrouve votre billet, explique la politique de remboursement et prépare une demande. Une personne décide, et peut reprendre la conversation.",
+          }
+        ],
+      },
+      running: {
+        title: "Quand vous organisez",
+        items: [
+          {
+            title: "Rédige votre page d’événement",
+            body: "Décrivez l’événement en une phrase. Boris rédige le titre, la description, les tags, la catégorie et l’âge conseillé, que vous modifiez ensuite.",
+          },
+          {
+            title: "Connaît vos chiffres",
+            body: "Les ventes, le billet le plus vendu, ce qui est épuisé et qui figure sur la liste d’invités, à partir de vos propres données.",
+          },
+          {
+            title: "Prévoit avec prudence",
+            body: "Une estimation des ventes à venir et du nombre de personnes qui viendront. Si l’historique est trop mince, il le dit au lieu de deviner.",
+          },
+          {
+            title: "Rédige votre prochain e-mail",
+            body: "Objets et textes pour les personnes qui ont demandé de vos nouvelles. Vous modifiez et validez chaque envoi.",
+          }
+        ],
+      },
+      rules: {
+        eyebrow: "Règles de la maison",
+        title: "Serviable, et à sa place.",
+        items: [
+          {
+            title: "C’est vous qui validez",
+            body: "Boris ne peut rien acheter, publier, envoyer ni modifier. Il rédige, répond et vous emmène à la bonne page.",
+          },
+          {
+            title: "Il cite sa source",
+            body: "Chaque réponse indique sur quoi elle repose : vos ventes, votre liste d’invités, la page de l’événement.",
+          },
+          {
+            title: "Les faits viennent des données",
+            body: "Les prix, les dates, les disponibilités et l’état d’une commande viennent des données de Lykpass, pas de l’IA.",
+          },
+          {
+            title: "Il ne devine pas",
+            body: "Quand il manque d’éléments, Boris le dit. Il peut quand même se tromper : vérifiez l’essentiel sur la page de l’événement.",
+          },
+          {
+            title: "Les remboursements restent humains",
+            body: "Boris peut préparer une demande de remboursement. Une personne examine chacune d’elles, et chaque virement.",
+          },
+          {
+            title: "Une personne n’est jamais loin",
+            body: "À l’assistance, Boris passe la main à un membre de l’équipe, et votre conversation peut suivre.",
+          },
+          {
+            title: "Pas de matière à entraînement",
+            body: "Les fournisseurs d’IA derrière Boris agissent uniquement sur nos instructions et ne peuvent pas entraîner leurs modèles avec vos données.",
+          },
+          {
+            title: "Vous pouvez tout couper",
+            body: "La personnalisation est facultative, vos données d’IA peuvent être supprimées à tout moment, et tout fonctionne sans Boris.",
+          }
+        ],
+      },
+      faq: {
+        eyebrow: "Questions",
+        title: "À propos de l’IA.",
+        items: [
+          {
+            q: "Boris est-il une personne ?",
+            a: "Non. Boris est un assistant IA, et ce qu’il écrit est signalé « Assisté par IA ». Si vous voulez parler à une personne, l’équipe d’assistance est dans l’application.",
+          },
+          {
+            q: "Boris peut-il se tromper ?",
+            a: "Oui. Les prix, les dates, les disponibilités et l’état de vos billets viennent de nos données, pas de l’IA, mais Boris peut mal comprendre une question. Vérifiez les points importants sur la page de l’événement ou au moment de payer.",
+          },
+          {
+            q: "Boris peut-il agir à ma place ?",
+            a: "Non. Il ne peut rien acheter, publier, envoyer, rembourser ni modifier. Il rédige, répond et vous emmène à la bonne page ; chaque décision vous revient.",
+          },
+          {
+            q: "Que devient ce que je dis à Boris ?",
+            a: "Nous l’utilisons pour vous répondre. Les fournisseurs d’IA derrière Boris agissent sur nos instructions et ne peuvent pas entraîner leurs modèles avec vos données. Vous pouvez supprimer vos données d’IA sur la page Confidentialité et données IA de l’application.",
+          },
+          {
+            q: "Suis-je obligé d’utiliser Boris ?",
+            a: "Non. La recherche, le paiement, les billets et le tableau de bord fonctionnent sans lui, et la personnalisation reste désactivée tant que vous ne l’activez pas.",
+          }
+        ],
+      }
+    },
   },
   notFound: {
     title: "Cette page n’est pas sur la liste.",

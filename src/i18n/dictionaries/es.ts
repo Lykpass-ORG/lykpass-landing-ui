@@ -15,6 +15,10 @@ const es: Dictionary = {
       title: "Para organizadores",
       description: "La página de tu evento, la compra, las entradas, el check-in, los cupones, los correos y tus pagos en un solo lugar. Empezar es gratis.",
     },
+    boris: {
+      title: "Boris, el asistente de IA",
+      description: "Boris es el asistente de IA integrado en Lykpass. Encuentra eventos a partir de unas palabras, redacta páginas de eventos y correos, y responde a los organizadores con sus datos reales. Cada decisión la toma una persona.",
+    },
     help: {
       title: "Ayuda",
       description: "Respuestas sobre entradas, reservas de grupo, reembolsos, eventos online, pagos y privacidad en Lykpass.",
@@ -25,6 +29,7 @@ const es: Dictionary = {
   nav: {
     attendees: "Para asistentes",
     organizers: "Para organizadores",
+    boris: "Boris",
     help: "Ayuda",
     signIn: "Iniciar sesión",
     findEvents: "Buscar eventos",
@@ -79,7 +84,7 @@ const es: Dictionary = {
       {
         tab: "Buscar",
         title: "Encuentra algo por lo que merezca la pena salir de casa.",
-        body: "Busca por ciudad, fecha o categoría, o escribe unas palabras. Cada página de evento se lee en tu idioma.",
+        body: "Busca por ciudad, fecha o categoría, o cuéntale a Boris qué te apetece hacer. Cada página de evento se lee en tu idioma.",
       },
       {
         tab: "Elegir",
@@ -105,7 +110,7 @@ const es: Dictionary = {
     body: "Crea tu evento, define tus entradas y comparte el enlace. Lykpass se encarga del pago, las entradas, los recordatorios y los reembolsos. La noche la llevas tú.",
     tabs: [
       { tab: "Panel", body: "Entradas vendidas, ingresos y check-ins de cada evento, sumados por moneda." },
-      { tab: "Crear", body: "Del título a los tipos de entrada en un solo flujo. Guarda un borrador y publica cuando esté listo." },
+      { tab: "Crear", body: "Descríbelo en una frase y Boris redacta la página, o rellénala tú. Guarda un borrador y publica cuando esté listo." },
       { tab: "Cupones", body: "Un porcentaje de descuento, un importe de descuento o entradas gratis con una compra, con los límites que tú pongas." },
       { tab: "Puerta", body: "Escanea códigos QR con cualquier teléfono. Una entrada pasa una sola vez, aunque haya dos escáneres." },
       { tab: "Pagos", body: "Los ingresos de tus entradas, en tu banco y en la moneda en la que vendiste." },
@@ -164,6 +169,10 @@ const es: Dictionary = {
       {
         q: "¿Cómo cobran los organizadores?",
         a: "Los ingresos de las entradas se abonan en tu cuenta bancaria después del evento, en la moneda en la que se vendieron. Configurar los pagos requiere una breve verificación de identidad.",
+      },
+      {
+        q: "¿Lykpass usa IA?",
+        a: "Sí, en forma de un asistente llamado Boris. Te ayuda a encontrar eventos, redacta páginas de eventos y correos para los organizadores y responde a sus preguntas con datos reales. No puede comprar, publicar, enviar ni reembolsar nada: cada decisión la toma una persona.",
       },
       {
         q: "¿Qué idiomas habla Lykpass?",
@@ -264,7 +273,7 @@ const es: Dictionary = {
     all: "Todos los temas",
     empty: "No hay nada para «{q}». Prueba con otras palabras.",
     contactTitle: "¿Sigues con dudas?",
-    contactBody: "Nuestro equipo de soporte está en la app, o escríbenos.",
+    contactBody: "En la app, Boris responde al instante y una persona del equipo de soporte está ahí cuando la necesitas. O escríbenos.",
     contactCta: "Contactar con soporte",
   },
   legal: {
@@ -281,6 +290,226 @@ const es: Dictionary = {
     unavailableTitle: "No hemos podido cargar este documento ahora mismo.",
     unavailableBody: "Siempre está disponible en la app de Lykpass.",
     open: "Abrirlo en la app",
+  },
+  boris: {
+    eyebrow: "Boris · Asistente de IA",
+    title: "Pregúntale a Boris.",
+    body: "Boris es el asistente de IA integrado en Lykpass. Cuéntale qué te apetece hacer y encuentra el plan. Describe tu evento en una frase y redacta la página. Pregúntale cómo van las ventas y responde con tus datos reales. Él redacta y explica. Tú decides.",
+    more: "Conoce a Boris",
+    alt: "Boris, el asistente de IA de Lykpass: una cara naranja con un gorro de fiesta",
+    demo: {
+      label: "Una conversación de ejemplo con Boris",
+      ai: "Con ayuda de IA",
+      thinking: "Boris está pensando",
+      basedOn: "Basado en:",
+      understood: "Boris ha entendido:",
+      suggestions: "Preguntas sugeridas",
+      sample: "Una conversación de ejemplo, con eventos de ejemplo.",
+      sides: [
+        {
+          tab: "Vas a salir",
+          title: "Cuéntale a Boris qué te apetece hacer.",
+          body: "Bastan unas palabras. Boris muestra lo que ha entendido y encuentra eventos que encajan. Después de reservar, encuentra tu entrada y prepara una solicitud de reembolso para que la decida una persona.",
+          status: "Encuentra eventos y consulta tus reservas",
+          note: "Boris puede equivocarse. Los precios, las fechas y tus entradas salen de los registros de Lykpass, no de la IA.",
+          asks: [
+            {
+              q: "Amapiano en Berlín este fin de semana",
+              a: "",
+              tags: [
+                "Berlín",
+                "Este fin de semana",
+                "Amapiano",
+              ],
+              event: "Sunbird Sessions: Berlín",
+              eventMeta: "sáb. · 22:00 · Halle am Ufer",
+              basis: "",
+              action: "Ver el evento",
+            },
+            {
+              q: "¿Dónde está mi entrada?",
+              a: "La reserva 7Q4MX2 está confirmada: 2 entradas para Sunbird Sessions: Berlín. Están en Mis entradas y en tu correo.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "tus reservas",
+              action: "Abrir Mis entradas",
+            },
+            {
+              q: "Quiero un reembolso",
+              a: "Puedo preparar la solicitud de la reserva 7Q4MX2. La revisa una persona: no se te reembolsa automáticamente, y tus entradas siguen siendo válidas hasta que se apruebe.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "la política de reembolso del evento",
+              action: "Preparar la solicitud",
+            }
+          ],
+        },
+        {
+          tab: "Organizas",
+          title: "Pregúntale a Boris cómo va todo.",
+          body: "Boris lee tus eventos, tus ventas y tu lista de invitados y responde a partir de ellos, indicando en qué se basa. También redacta la página de tu evento y tu próximo correo. Tú lo revisas todo y pulsas el botón.",
+          status: "Lee tus eventos y ventas",
+          note: "Boris responde con tus datos y no puede publicar, enviar ni cambiar nada.",
+          asks: [
+            {
+              q: "¿Se agotará Sunbird Sessions: Berlín?",
+              a: "Sunbird Sessions: Berlín: 319 de 480 entradas vendidas. Calculo entre 410 y 460 para el día del evento, unas 436 (confianza media). Es una estimación.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "previsión según el ritmo de ventas de Sunbird Sessions: Berlín",
+              action: "Ver la previsión",
+            },
+            {
+              q: "¿Qué tipo de entrada se vende mejor?",
+              a: "General de Afrobeats en la laguna es tu entrada más vendida, con 874 ventas.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "entradas vendidas por tipo, ordenadas",
+              action: "",
+            },
+            {
+              q: "Redactar una campaña",
+              a: "Puedo redactar asuntos, textos y públicos para Sunbird Sessions: Berlín. Tú editas y apruebas cada envío.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "",
+              action: "Redactar una campaña",
+            }
+          ],
+        }
+      ],
+    },
+    notes: {
+      attendees: {
+        title: "¿No sabes qué buscar?",
+        body: "Cuéntale a Boris qué te apetece hacer. Muestra lo que ha entendido y encuentra eventos que encajan.",
+      },
+      organizers: {
+        title: "¿Vas con prisa?",
+        body: "Describe tu evento en una frase y Boris redacta la página. Tú la editas y la publicas.",
+      }
+    },
+    page: {
+      title: "Este es Boris.",
+      sub: "El asistente de IA integrado en Lykpass. Ayuda a la gente a encontrar su plan y a los organizadores a llenar el suyo. Boris redacta, explica y señala el camino. Tú decides.",
+      hello: "Hola, soy Boris.",
+      helloMeta: "Asistente de IA · EN · FR · DE · ES",
+      demoEyebrow: "En acción",
+      demoTitle: "Pregúntale algo.",
+      doesEyebrow: "Qué hace Boris",
+      doesTitle: "Un asistente, a los dos lados de la puerta.",
+      going: {
+        title: "Cuando sales",
+        items: [
+          {
+            title: "Encuentra tu plan",
+            body: "Escribe qué te apetece hacer. Boris muestra lo que ha entendido, para que puedas corregirlo.",
+          },
+          {
+            title: "Responde sobre un evento",
+            body: "Pregunta por los precios, el parking o la política de reembolso. Responde con lo que dice la página del evento y cita la fuente.",
+          },
+          {
+            title: "Explica sus recomendaciones",
+            body: "Activa la personalización y Boris te dice por qué aparece cada evento. Sigue desactivada hasta que tú quieras.",
+          },
+          {
+            title: "Ayuda después de reservar",
+            body: "Encuentra tu entrada, explica la política de reembolso y prepara una solicitud. Decide una persona, que puede seguir con el chat.",
+          }
+        ],
+      },
+      running: {
+        title: "Cuando organizas",
+        items: [
+          {
+            title: "Redacta la página de tu evento",
+            body: "Describe el evento en una frase. Boris redacta el título, la descripción, las etiquetas, la categoría y la edad recomendada para que tú lo edites.",
+          },
+          {
+            title: "Conoce tus números",
+            body: "Las ventas, la entrada más vendida, lo que está agotado y quién está en la lista de invitados, con tus propios datos.",
+          },
+          {
+            title: "Prevé con cautela",
+            body: "Una estimación de hasta dónde llegarán las ventas y de cuánta gente vendrá. Si hay poco historial, lo dice en lugar de adivinar.",
+          },
+          {
+            title: "Redacta tu próximo correo",
+            body: "Asuntos y textos para quienes pidieron tus novedades. Tú editas y apruebas cada envío.",
+          }
+        ],
+      },
+      rules: {
+        eyebrow: "Reglas de la casa",
+        title: "Servicial, y sabe cuál es su sitio.",
+        items: [
+          {
+            title: "El botón lo pulsas tú",
+            body: "Boris no puede comprar, publicar, enviar ni cambiar nada. Redacta, responde y te lleva a la página adecuada.",
+          },
+          {
+            title: "Cita su fuente",
+            body: "Cada respuesta dice en qué se basa: tus ventas, tu lista de invitados, la página del evento.",
+          },
+          {
+            title: "Los hechos salen de los registros",
+            body: "Los precios, las fechas, la disponibilidad y el estado de un pedido salen de los registros de Lykpass, no de la IA.",
+          },
+          {
+            title: "No adivina",
+            body: "Cuando le falta información, Boris lo dice. Aun así puede equivocarse: comprueba lo importante en la página del evento.",
+          },
+          {
+            title: "Los reembolsos los decide una persona",
+            body: "Boris puede preparar una solicitud de reembolso. Una persona revisa cada una, y cada pago a un organizador.",
+          },
+          {
+            title: "Siempre hay una persona cerca",
+            body: "En soporte, Boris te pasa con alguien del equipo, y tu chat puede ir contigo.",
+          },
+          {
+            title: "No es material de entrenamiento",
+            body: "Los proveedores de IA que hay detrás de Boris solo siguen nuestras instrucciones y no pueden entrenar sus modelos con tus datos.",
+          },
+          {
+            title: "Puedes apagarlo",
+            body: "La personalización es opcional, puedes borrar tus datos de IA cuando quieras y todo funciona sin Boris.",
+          }
+        ],
+      },
+      faq: {
+        eyebrow: "Preguntas",
+        title: "Sobre la IA.",
+        items: [
+          {
+            q: "¿Boris es una persona?",
+            a: "No. Boris es un asistente de IA, y lo que escribe va marcado como «Con ayuda de IA». Si quieres hablar con una persona, el equipo de soporte está en la app.",
+          },
+          {
+            q: "¿Boris puede equivocarse?",
+            a: "Sí. Los precios, las fechas, la disponibilidad y el estado de tus entradas salen de nuestros registros, no de la IA, pero Boris puede entender mal una pregunta. Comprueba los datos importantes en la página del evento o al pagar.",
+          },
+          {
+            q: "¿Boris puede actuar en mi nombre?",
+            a: "No. No puede comprar, publicar, enviar, reembolsar ni cambiar nada. Redacta, responde y te lleva a la página adecuada, y cada decisión la tomas tú.",
+          },
+          {
+            q: "¿Qué pasa con lo que le cuento a Boris?",
+            a: "Lo usamos para responderte. Los proveedores de IA que hay detrás de Boris siguen nuestras instrucciones y no pueden entrenar sus modelos con tus datos. Puedes borrar tus datos de IA en la página Privacidad y datos de IA de la app.",
+          },
+          {
+            q: "¿Tengo que usar Boris?",
+            a: "No. La búsqueda, la compra, las entradas y el panel funcionan sin él, y la personalización sigue desactivada hasta que la actives.",
+          }
+        ],
+      }
+    },
   },
   notFound: {
     title: "Esta página no está en la lista.",

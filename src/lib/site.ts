@@ -10,7 +10,7 @@ export function appLink(path = "/", locale = "en"): string {
 }
 
 /** The pages of this site, without the language prefix. "" is the home page. */
-export const pages = ["", "/attendees", "/organizers", "/help", "/terms", "/privacy"] as const;
+export const pages = ["", "/attendees", "/organizers", "/boris", "/help", "/terms", "/privacy"] as const;
 export type PagePath = (typeof pages)[number];
 
 export const site = {
@@ -30,5 +30,6 @@ export const site = {
     "events in Berlin",
     "online event tickets",
     "ticket scanner",
+    "AI event assistant",
   ],
 };

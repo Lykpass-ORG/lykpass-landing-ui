@@ -13,6 +13,10 @@ const en = {
       title: "For organizers",
       description: "Your event page, checkout, tickets, check-in, coupons, emails and payouts in one place. Free to start.",
     },
+    boris: {
+      title: "Boris, the AI assistant",
+      description: "Boris is the AI assistant built into Lykpass. It finds events from a few words, drafts event pages and emails, and answers organizers from their real numbers. People make every decision.",
+    },
     help: {
       title: "Help",
       description: "Answers about tickets, group bookings, refunds, online events, payments and privacy on Lykpass.",
@@ -23,6 +27,7 @@ const en = {
   nav: {
     attendees: "For attendees",
     organizers: "For organizers",
+    boris: "Boris",
     help: "Help",
     signIn: "Sign in",
     findEvents: "Find events",
@@ -77,7 +82,7 @@ const en = {
       {
         tab: "Find",
         title: "Find something worth leaving the house for.",
-        body: "Search by city, date or category, or just type a few words. Every event page reads in your language.",
+        body: "Search by city, date or category, or just tell Boris what you feel like doing. Every event page reads in your language.",
       },
       {
         tab: "Choose",
@@ -103,7 +108,7 @@ const en = {
     body: "Create your event, set your tickets and share the link. Lykpass takes care of checkout, tickets, reminders and refunds. You run the night.",
     tabs: [
       { tab: "Dashboard", body: "Tickets sold, revenue and check-ins for every event, added up per currency." },
-      { tab: "Create", body: "From the title to the ticket types in one flow. Save a draft, publish when it's ready." },
+      { tab: "Create", body: "Describe it in a sentence and Boris drafts the page, or fill it in yourself. Save a draft, publish when it's ready." },
       { tab: "Coupons", body: "A percentage off, an amount off or free tickets with a purchase, with the limits you set." },
       { tab: "Door", body: "Scan QR codes with any phone. A ticket gets in once, even with two scanners." },
       { tab: "Payouts", body: "Ticket revenue paid to your bank, in the currency you sold in." },
@@ -162,6 +167,10 @@ const en = {
       {
         q: "How do organizers get paid?",
         a: "Ticket revenue is paid to your bank account after the event, in the currency the tickets were sold in. Setting up payouts takes a short identity check.",
+      },
+      {
+        q: "Does Lykpass use AI?",
+        a: "Yes, as an assistant called Boris. It helps you find events, drafts event pages and emails for organizers and answers their questions from real numbers. It can't buy, publish, send or refund anything: people make every decision.",
       },
       {
         q: "Which languages does Lykpass speak?",
@@ -262,7 +271,7 @@ const en = {
     all: "All topics",
     empty: "Nothing matches “{q}”. Try other words.",
     contactTitle: "Still stuck?",
-    contactBody: "Our support team is in the app, or write to us.",
+    contactBody: "In the app, Boris answers at once and a person on the support team is there when you need one. Or write to us.",
     contactCta: "Contact support",
   },
   legal: {
@@ -279,6 +288,168 @@ const en = {
     unavailableTitle: "We couldn't load this document just now.",
     unavailableBody: "It is always available in the Lykpass app.",
     open: "Open it in the app",
+  },
+  boris: {
+    eyebrow: "Boris · AI assistant",
+    title: "Just ask Boris.",
+    body: "Boris is the AI assistant built into Lykpass. Tell it what you feel like doing and it finds the night. Describe your event in a sentence and it drafts the page. Ask how sales are going and it answers from your real numbers. It drafts and explains. You decide.",
+    more: "Meet Boris",
+    alt: "Boris, the Lykpass AI assistant: an orange face in a party hat",
+    demo: {
+      label: "A sample conversation with Boris",
+      ai: "AI-assisted",
+      thinking: "Boris is thinking",
+      basedOn: "Based on:",
+      understood: "Boris understood:",
+      suggestions: "Suggested questions",
+      sample: "A sample conversation with sample events.",
+      sides: [
+        {
+          tab: "Going out",
+          title: "Tell Boris what you feel like doing.",
+          body: "A few words are enough. Boris shows what it understood and finds events that fit. After you book, it can find your ticket and prepare a refund request for a person to decide.",
+          status: "Finds events and checks your bookings",
+          note: "Boris can be wrong. Prices, dates and your tickets come from Lykpass's records, not from the AI.",
+          asks: [
+            {
+              q: "Amapiano in Berlin this weekend",
+              a: "",
+              tags: ["Berlin", "This weekend", "Amapiano"],
+              event: "Sunbird Sessions: Berlin",
+              eventMeta: "Sat · 22:00 · Halle am Ufer",
+              basis: "",
+              action: "See the event",
+            },
+            {
+              q: "Where is my ticket?",
+              a: "Booking 7Q4MX2 is confirmed: 2 tickets for Sunbird Sessions: Berlin. They are in My tickets and in your inbox.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "your bookings",
+              action: "Open My tickets",
+            },
+            {
+              q: "I want a refund",
+              a: "I can prepare the request for booking 7Q4MX2. A person reviews it: you aren't refunded automatically, and your tickets stay valid until it's approved.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "the event's refund policy",
+              action: "Prepare the request",
+            },
+          ],
+        },
+        {
+          tab: "Running an event",
+          title: "Ask Boris how it's going.",
+          body: "Boris reads your events, sales and guest list and answers from them, naming what each answer is based on. It drafts your event page and your next email too. You review everything and press the button yourself.",
+          status: "Reads your events and sales",
+          note: "Boris answers from your data and can't publish, send or change anything.",
+          asks: [
+            {
+              q: "Will Sunbird Sessions: Berlin sell out?",
+              a: "Sunbird Sessions: Berlin: 319 of 480 tickets sold. I expect 410 to 460 by the event, around 436 (medium confidence). It's an estimate.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "pace-based forecast for Sunbird Sessions: Berlin",
+              action: "See the forecast",
+            },
+            {
+              q: "Which tier sells best?",
+              a: "Regular for Afrobeats on the Lagoon is your best seller with 874 tickets.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "tickets sold per tier, ranked",
+              action: "",
+            },
+            {
+              q: "Draft a campaign",
+              a: "I can draft subject lines, copy and audiences for Sunbird Sessions: Berlin. You edit and approve every send.",
+              tags: [],
+              event: "",
+              eventMeta: "",
+              basis: "",
+              action: "Draft a campaign",
+            },
+          ],
+        },
+      ],
+    },
+    notes: {
+      attendees: { title: "Not sure what you're looking for?", body: "Tell Boris what you feel like doing. It shows what it understood and finds events that fit." },
+      organizers: { title: "Short on time?", body: "Describe your event in a sentence and Boris drafts the page. You edit it and publish it yourself." },
+    },
+    page: {
+      title: "Meet Boris.",
+      sub: "The AI assistant built into Lykpass. It helps people find their night and helps organizers sell theirs out. Boris drafts, explains and points the way. You decide.",
+      hello: "Hi, I'm Boris.",
+      helloMeta: "AI assistant · EN · FR · DE · ES",
+      demoEyebrow: "See it work",
+      demoTitle: "Ask it something.",
+      doesEyebrow: "What Boris does",
+      doesTitle: "One assistant, both sides of the door.",
+      going: {
+        title: "When you're going out",
+        items: [
+          { title: "Finds your night", body: "Type what you feel like doing. Boris shows what it understood, so you can put it right." },
+          { title: "Answers about an event", body: "Ask about prices, parking or the refund policy. It answers from the event's own page and names the source." },
+          { title: "Explains its picks", body: "Turn on personalization and Boris tells you why each event is shown. It stays off until you say so." },
+          { title: "Helps after you book", body: "It finds your ticket, explains the refund policy and prepares a request. A person decides, and can take over the chat." },
+        ],
+      },
+      running: {
+        title: "When you're running the night",
+        items: [
+          { title: "Drafts your event page", body: "Describe the event in a sentence. Boris drafts the title, description, tags, category and age guidance for you to edit." },
+          { title: "Knows your numbers", body: "Sales, the best-selling ticket, what's sold out and who is on the guest list, answered from your own data." },
+          { title: "Forecasts with care", body: "An estimate of where sales will land and how many people will turn up. With too little history, it says so instead of guessing." },
+          { title: "Drafts your next email", body: "Subject lines and copy for the people who asked to hear from you. You edit and approve every send." },
+        ],
+      },
+      rules: {
+        eyebrow: "House rules",
+        title: "Helpful, and it knows its place.",
+        items: [
+          { title: "You press the button", body: "Boris can't buy, publish, send or change anything. It drafts, answers and takes you to the right page." },
+          { title: "It names its source", body: "An answer says what it is based on: your sales, your guest list, the event's own page." },
+          { title: "Facts come from records", body: "Prices, dates, availability and the status of an order come from Lykpass's records, not from the AI." },
+          { title: "It won't guess", body: "With too little to go on, Boris says so. It can still be wrong, so check what matters on the event page." },
+          { title: "Refunds are human", body: "Boris can prepare a refund request. A person reviews every one, and every payout." },
+          { title: "A person is close", body: "In support, Boris hands over to someone on the team, and your chat can go with you." },
+          { title: "Not training material", body: "The AI providers behind Boris work on our instructions only and may not train their models on your data." },
+          { title: "Yours to switch off", body: "Personalization is opt-in, your AI data can be deleted at any time, and everything works without Boris." },
+        ],
+      },
+      faq: {
+        eyebrow: "Questions",
+        title: "About the AI.",
+        items: [
+          {
+            q: "Is Boris a person?",
+            a: "No. Boris is an AI assistant, and what it writes is marked AI-assisted. When you want a person, the support team is in the app.",
+          },
+          {
+            q: "Can Boris be wrong?",
+            a: "Yes. Prices, dates, availability and the status of your tickets come from our records, not from the AI, but Boris can misread a question. Check important details on the event page or at checkout.",
+          },
+          {
+            q: "Can Boris do things on my behalf?",
+            a: "No. It can't buy, publish, send, refund or change anything. It drafts, answers and takes you to the right page, and you make every decision.",
+          },
+          {
+            q: "What happens to what I tell Boris?",
+            a: "We use it to answer you. The AI providers behind Boris act on our instructions and may not train their models on your data. You can delete your AI data on the Privacy and AI data page of the app.",
+          },
+          {
+            q: "Do I have to use Boris?",
+            a: "No. Search, checkout, tickets and the organizer dashboard all work without it, and personalization stays off unless you switch it on.",
+          },
+        ],
+      },
+    },
   },
   notFound: {
     title: "This page isn't on the list.",

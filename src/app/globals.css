@@ -516,6 +516,22 @@ details > summary::-webkit-details-marker { display: none; }
 }
 
 
+/* The three dots while Boris thinks. */
+@keyframes boris-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.boris-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--ink);
+  animation: boris-dot 1s var(--ease-out-expo) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boris-dot { animation: none; opacity: 0.6; }
+}
+
 /* Each section head carries its stub number, counted down the page. */
 body { counter-reset: stub; }
 .stub-rule { counter-increment: stub; }

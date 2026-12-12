@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { FeatureRows, type FeatureRow } from "@/components/FeatureRows";
 import { SectionHead } from "@/components/SectionHead";
+import { BorisNote } from "@/components/BorisNote";
 import { Where } from "@/components/Where";
 import { CtaDoors } from "@/components/CtaDoors";
 import { RevealObserver } from "@/components/SmoothScroll";
@@ -54,6 +55,7 @@ export default async function Organizers({ params }: PageProps<"/[lang]/organize
         <FeatureRows rows={rows} alts={t.shots} locale={lang} />
         <p className="meta mx-auto max-w-[82rem] px-5 sm:px-8">{t.common.sample}</p>
       </div>
+      <BorisNote {...t.boris.notes.organizers} more={t.boris.more} locale={lang} />
 
       <section aria-labelledby="fees-title" className="mx-auto max-w-[82rem] px-5 py-20 sm:px-8 sm:py-28">
         <SectionHead eyebrow={fees.eyebrow} title={fees.title} id="fees-title" />

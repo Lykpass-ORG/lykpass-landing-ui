@@ -13,6 +13,7 @@ export function Footer() {
       links: [
         { label: t.nav.attendees, href: `/${locale}/attendees` },
         { label: t.nav.organizers, href: `/${locale}/organizers` },
+        { label: t.nav.boris, href: `/${locale}/boris` },
         { label: t.nav.help, href: `/${locale}/help` },
       ],
     },

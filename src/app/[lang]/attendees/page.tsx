@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { FeatureRows, type FeatureRow } from "@/components/FeatureRows";
 import { Details } from "@/components/Details";
+import { BorisNote } from "@/components/BorisNote";
 import { CtaDoors } from "@/components/CtaDoors";
 import { RevealObserver } from "@/components/SmoothScroll";
 import { hasLocale } from "@/i18n/config";
@@ -48,6 +49,7 @@ export default async function Attendees({ params }: PageProps<"/[lang]/attendees
       </PageHero>
       <FeatureRows rows={rows} alts={t.shots} locale={lang} />
       <p className="meta mx-auto max-w-[82rem] px-5 sm:px-8">{t.common.sample}</p>
+      <BorisNote {...t.boris.notes.attendees} more={t.boris.more} locale={lang} />
       <Details eyebrow={t.details.eyebrow} title={t.attendees.moreTitle} items={extras} />
       <CtaDoors t={t} locale={lang} />
       <RevealObserver />

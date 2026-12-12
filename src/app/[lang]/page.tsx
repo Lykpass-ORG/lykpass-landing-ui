@@ -4,6 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/Hero";
 import { GoingSteps } from "@/components/GoingSteps";
 import { RunTabs } from "@/components/RunTabs";
+import { Boris } from "@/components/Boris";
+import { BorisDemo } from "@/components/BorisDemo";
 import { Details } from "@/components/Details";
 import { Where } from "@/components/Where";
 import { FaqJsonLd, FaqList } from "@/components/Faq";
@@ -57,6 +59,27 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {t.run.more}
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Boris, the assistant on both sides of the door, right after the two it serves. */}
+      <section aria-labelledby="boris-title" className="mx-auto max-w-[82rem] px-5 pt-20 sm:px-8 sm:pt-28">
+        <div className="relative">
+          <SectionHead eyebrow={t.boris.eyebrow} title={t.boris.title} id="boris-title">
+            <p className="mt-6 max-w-[40rem] text-[1.08rem] leading-relaxed text-mute sm:text-[1.15rem]" data-reveal>
+              {t.boris.body}
+            </p>
+          </SectionHead>
+          <Boris size={132} grounded track title={t.boris.alt} className="absolute right-2 top-14 hidden md:block lg:right-10 lg:top-16 lg:h-[168px] lg:w-[168px]" />
+        </div>
+        <div className="mt-10 sm:mt-14" data-reveal>
+          <BorisDemo t={t.boris.demo} locale={lang} />
+        </div>
+        <div className="mt-8 sm:mt-10">
+          <Link href={`/${lang}/boris`} className="btn btn-night btn-lg btn-block-sm">
+            {t.boris.more}
+            <ArrowRight className="arrow h-4 w-4" aria-hidden />
+          </Link>
         </div>
       </section>
 

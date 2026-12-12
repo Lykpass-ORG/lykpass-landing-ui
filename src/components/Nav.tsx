@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { Boris } from "./Boris";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -22,6 +23,7 @@ export function Nav() {
   const links = [
     { href: `/${locale}/attendees`, label: t.nav.attendees },
     { href: `/${locale}/organizers`, label: t.nav.organizers },
+    { href: `/${locale}/boris`, label: t.nav.boris, boris: true },
     { href: `/${locale}/help`, label: t.nav.help },
   ];
 
@@ -59,10 +61,11 @@ export function Nav() {
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={`whitespace-nowrap rounded-ctl px-3 py-2 text-[0.95rem] font-medium transition-colors duration-150 hover:bg-tint hover:text-ink ${
+                    className={`flex items-center gap-1.5 whitespace-nowrap rounded-ctl px-3 py-2 text-[0.95rem] font-medium transition-colors duration-150 hover:bg-tint hover:text-ink ${
                       active ? "text-ink underline decoration-brand decoration-2 underline-offset-[10px]" : "text-mute"
                     }`}
                   >
+                    {l.boris && <Boris size={20} />}
                     {l.label}
                   </Link>
                 </li>
@@ -102,8 +105,9 @@ export function Nav() {
         <ul>
           {links.map((l) => (
             <li key={l.href} className="border-b border-line">
-              <Link href={l.href} className="block py-4 font-[family-name:var(--font-display)] text-3xl font-semibold">
+              <Link href={l.href} className="flex items-center gap-3 py-4 font-[family-name:var(--font-display)] text-3xl font-semibold">
                 {l.label}
+                {l.boris && <Boris size={30} delay={1.5} />}
               </Link>
             </li>
           ))}
