@@ -41,7 +41,7 @@ const de: Dictionary = {
     findEvents: "Events finden",
     sellTickets: "Tickets verkaufen",
     createEvent: "Dein Event erstellen",
-    sample: "Die Screens zeigen die Lykpass-App mit Beispiel-Events.",
+    sample: "Die Screenshots zeigen die Lykpass-App mit Beispiel-Events.",
   },
   shots: {
     "m-discover": "Die Liste kommender Events in der Lykpass-App auf einem Handy",
@@ -94,7 +94,7 @@ const de: Dictionary = {
       {
         tab: "Hingehen",
         title: "Dein Ticket, auf deinem Handy.",
-        body: "Ein QR-Code in deinem Postfach und unter „Meine Tickets“, dazu ein PDF-Beleg. Zeig ihn am Einlass und geh rein.",
+        body: "Ein QR-Code in deinem Postfach und unter „Meine Tickets“, dazu ein PDF-Beleg. Zeig den Code am Einlass und geh rein.",
       },
     ],
     more: "Alles für Gäste",
@@ -106,7 +106,7 @@ const de: Dictionary = {
     tabs: [
       { tab: "Dashboard", body: "Verkaufte Tickets, Einnahmen und Check-ins für jedes Event, pro Währung summiert." },
       { tab: "Erstellen", body: "Vom Titel bis zu den Ticketarten in einem Durchgang. Speichere einen Entwurf und veröffentliche, wenn alles passt." },
-      { tab: "Gutscheincodes", body: "Prozente, ein fester Betrag oder Gratistickets zum Kauf, mit den Limits, die du festlegst." },
+      { tab: "Gutscheincodes", body: "Prozente, ein fester Betrag oder Gratistickets zum Kauf dazu, mit den Limits, die du festlegst." },
       { tab: "Einlass", body: "Scanne QR-Codes mit jedem Handy. Ein Ticket kommt nur einmal rein, auch bei zwei Scannern." },
       { tab: "Auszahlungen", body: "Deine Ticketeinnahmen auf deinem Bankkonto, in der Währung, in der du verkauft hast." },
       { tab: "E-Mails", body: "Schreib den Menschen, die von dir hören wollen. Abmelden kostet sie einen Klick." },
@@ -123,7 +123,7 @@ const de: Dictionary = {
       { title: "Buchungsnummer", body: "Sechs Zeichen öffnen deine Buchung auf jedem Gerät. Ohne Konto und ohne Passwort." },
       { title: "Erinnerungen", body: "Eine E-Mail am Vortag, mit Uhrzeit und Ort. Du kannst sie jederzeit abschalten." },
       { title: "Belege", body: "Ein nummerierter PDF-Beleg zu jeder bezahlten Bestellung, in der Sprache deiner Buchung." },
-      { title: "Gruppentickets", body: "Zu zweit, zu dritt oder ein ganzer Tisch: Ein Ticket kann mehrere Personen reinlassen." },
+      { title: "Gruppentickets", body: "Zu zweit, zu dritt oder ein ganzer Tisch: Ein Ticket kann für mehrere Personen gelten." },
       { title: "Gemerkte Events", body: "Merk dir die Events, die dich reizen. Sie warten auf dich, wenn du zurückkommst." },
       { title: "Dein Postfach, deine Entscheidung", body: "Ein Veranstalter schreibt dir nur, wenn du es wolltest, und ein Klick beendet es." },
     ],
@@ -159,7 +159,7 @@ const de: Dictionary = {
       },
       {
         q: "Was kostet Lykpass für Veranstalter?",
-        a: "Events zu erstellen und zu veröffentlichen ist kostenlos, und kostenlose Events bleiben kostenlos. Bei bezahlten Tickets zahlt der Käufer eine Servicegebühr zusätzlich zu deinem Preis. Dein Ticketpreis wird also an dich ausgezahlt.",
+        a: "Events zu erstellen und zu veröffentlichen ist kostenlos, und kostenlose Events bleiben kostenlos. Bei kostenpflichtigen Tickets zahlt der Käufer eine Servicegebühr zusätzlich zu deinem Preis. Du bekommst also deinen vollen Ticketpreis.",
       },
       {
         q: "Wie werden Veranstalter ausgezahlt?",
@@ -172,7 +172,7 @@ const de: Dictionary = {
     ],
   },
   cta: {
-    title: "Heute Abend beginnt hier.",
+    title: "Dein Abend beginnt hier.",
     going: { title: "Lust auszugehen?", body: "Schau, was los ist, und buche in einer Minute.", cta: "Events finden" },
     running: { title: "Du planst ein Event?", body: "Richte es heute ein und teile den Link noch heute Abend.", cta: "Dein Event erstellen" },
   },
@@ -222,13 +222,13 @@ const de: Dictionary = {
       },
       {
         title: "Gib einen Grund, jetzt zu buchen.",
-        body: "Codes für Prozente, einen festen Betrag oder Gratistickets zum Kauf.",
+        body: "Codes für Prozente, einen festen Betrag oder Gratistickets zum Kauf dazu.",
         points: ["Limits für Einlösungen, Zeitraum und Ticketarten", "Ein Link, der den Code für den Käufer einlöst", "Sieh, was jeder Code gebracht hat"],
       },
       {
         title: "Ein Einlass, der nicht stockt.",
         body: "Scanne Tickets mit jedem Handy. Die Gästeliste aktualisiert sich für alle am Einlass.",
-        points: ["Ein Ticket kommt nur einmal rein", "Finde Gäste per Name oder Buchungsnummer", "Das Einlasspersonal sieht Zahlen, nie Geld"],
+        points: ["Ein Ticket kommt nur einmal rein", "Finde Gäste per Name oder Buchungsnummer", "Das Einlasspersonal sieht Check-in-Zahlen, nie Einnahmen"],
       },
       {
         title: "Auszahlung in deiner eigenen Währung.",
@@ -251,7 +251,7 @@ const de: Dictionary = {
       title: "Was es kostet.",
       items: [
         { title: "Kostenlose Events", value: "Kostenlos", body: "Keine Gebühr für dich und keine für deine Gäste." },
-        { title: "Bezahlte Tickets", value: "Dein Preis gehört dir", body: "Käufer zahlen zusätzlich eine Servicegebühr, die sie vor dem Bezahlen sehen. Sie geht nie von deinem Ticketpreis ab." },
+        { title: "Kostenpflichtige Tickets", value: "Dein Preis gehört dir", body: "Käufer zahlen zusätzlich eine Servicegebühr, die sie vor dem Bezahlen sehen. Sie geht nie von deinem Ticketpreis ab." },
         { title: "Loslegen", value: "Kostenlos", body: "Keine Einrichtungskosten, keine Monatsgebühr. Erstellen, veröffentlichen, teilen." },
       ],
     },
@@ -269,7 +269,7 @@ const de: Dictionary = {
   },
   legal: {
     eyebrow: "Rechtliches",
-    inForce: "In Kraft seit {date}",
+    inForce: "In Kraft seit dem {date}",
     version: "Version {version}",
     minutes: "{count} Min. Lesezeit",
     contents: "Auf dieser Seite",

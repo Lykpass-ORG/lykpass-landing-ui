@@ -94,7 +94,7 @@ const es: Dictionary = {
       {
         tab: "Entrar",
         title: "Tu entrada, en tu teléfono.",
-        body: "Un código QR en tu correo y en Mis entradas, con un recibo en PDF. Enséñalo en la puerta y entra.",
+        body: "Un código QR en tu correo y en Mis entradas, con un recibo en PDF. Enseña el código en la puerta y entra.",
       },
     ],
     more: "Todo para asistentes",
@@ -122,10 +122,10 @@ const es: Dictionary = {
       { title: "Reembolsos completos", body: "Si un evento se cancela, cada comprador recibe el aviso al momento y el reembolso completo, cargo incluido. Nadie tiene que pedirlo." },
       { title: "N.º de reserva", body: "Seis caracteres abren tu reserva en cualquier dispositivo. Sin cuenta y sin contraseña." },
       { title: "Recordatorios", body: "Un correo el día anterior, con la hora y el lugar. Desactívalos cuando quieras." },
-      { title: "Recibos", body: "Un recibo en PDF numerado con cada pedido pagado, en el idioma en que reservaste." },
+      { title: "Recibos", body: "Un recibo numerado en PDF con cada pedido pagado, en el idioma en que reservaste." },
       { title: "Entradas de grupo", body: "Un dúo, un trío o una mesa entera: una sola entrada puede dar acceso a varias personas." },
       { title: "Eventos guardados", body: "Guarda los que te estás pensando. Te esperan cuando vuelvas." },
-      { title: "Tu correo, tú decides", body: "Un organizador solo te escribe si tú lo pediste, y un clic lo termina." },
+      { title: "Tu correo, tú decides", body: "Un organizador solo te escribe si tú lo pediste, y con un clic se acaba." },
     ],
   },
   where: {
@@ -159,11 +159,11 @@ const es: Dictionary = {
       },
       {
         q: "¿Cuánto les cuesta Lykpass a los organizadores?",
-        a: "Crear y publicar eventos es gratis, y los eventos gratuitos siguen siéndolo. En las entradas de pago, el comprador paga un cargo por servicio además de tu precio, así que el precio de tu entrada se te paga a ti.",
+        a: "Crear y publicar eventos es gratis, y los eventos gratuitos siguen siéndolo. En las entradas de pago, el comprador paga un cargo por servicio además de tu precio, así que recibes íntegro el precio de tu entrada.",
       },
       {
         q: "¿Cómo cobran los organizadores?",
-        a: "Los ingresos de las entradas se pagan en tu cuenta bancaria después del evento, en la moneda en la que se vendieron. Configurar los pagos requiere una breve verificación de identidad.",
+        a: "Los ingresos de las entradas se abonan en tu cuenta bancaria después del evento, en la moneda en la que se vendieron. Configurar los pagos requiere una breve verificación de identidad.",
       },
       {
         q: "¿Qué idiomas habla Lykpass?",
@@ -178,7 +178,7 @@ const es: Dictionary = {
   },
   attendees: {
     eyebrow: "Para asistentes",
-    title: "Una gran noche empieza con una entrada fácil.",
+    title: "Una gran noche empieza con una entrada fácil de conseguir.",
     sub: "Descubre qué hay, ve el precio real, paga en un minuto y entra con un código QR. Sin cuenta.",
     rows: [
       {
@@ -228,11 +228,11 @@ const es: Dictionary = {
       {
         title: "Una puerta que no se atasca.",
         body: "Escanea entradas con cualquier teléfono. La lista de invitados se actualiza para todos los que están en la puerta.",
-        points: ["Una entrada solo pasa una vez", "Busca a un invitado por nombre o número de reserva", "El personal de puerta ve recuentos, nunca dinero"],
+        points: ["Una entrada solo pasa una vez", "Busca a un invitado por nombre o número de reserva", "El personal de puerta ve cuántos han entrado, nunca los ingresos"],
       },
       {
         title: "Cobra en tu propia moneda.",
-        body: "Los ingresos llegan a tu cuenta bancaria después de cada evento. Vende en varios países y cada uno paga en local.",
+        body: "Los ingresos llegan a tu cuenta bancaria después de cada evento. Vende en varios países y cada uno te paga localmente.",
         points: ["Saldos e historial por moneda", "Nos ocupamos de los reembolsos", "Tus datos bancarios se quedan con el proveedor de pagos"],
       },
       {

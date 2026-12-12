@@ -94,7 +94,7 @@ const fr: Dictionary = {
       {
         tab: "Entrer",
         title: "Votre billet, sur votre téléphone.",
-        body: "Un QR code dans votre boîte mail et dans Mes billets, avec un reçu PDF. Présentez-le à l’entrée et entrez.",
+        body: "Un QR code dans votre boîte mail et dans Mes billets, avec un reçu PDF. Présentez le code à l’entrée et entrez.",
       },
     ],
     more: "Tout pour les participants",
@@ -159,7 +159,7 @@ const fr: Dictionary = {
       },
       {
         q: "Combien coûte Lykpass aux organisateurs ?",
-        a: "Créer et publier des événements est gratuit, et les événements gratuits le restent. Sur les billets payants, l’acheteur paie des frais de service en plus de votre prix : le prix de votre billet vous est donc reversé.",
+        a: "Créer et publier des événements est gratuit, et les événements gratuits le restent. Sur les billets payants, l’acheteur paie des frais de service en plus de votre prix : vous recevez donc l’intégralité du prix de votre billet.",
       },
       {
         q: "Comment les organisateurs sont-ils payés ?",
@@ -172,7 +172,7 @@ const fr: Dictionary = {
     ],
   },
   cta: {
-    title: "Ce soir commence ici.",
+    title: "Votre soirée commence ici.",
     going: { title: "Envie de sortir ?", body: "Voyez ce qui se passe et réservez en une minute.", cta: "Trouver des événements" },
     running: { title: "Vous organisez un événement ?", body: "Créez-le aujourd’hui et partagez le lien ce soir.", cta: "Créer votre événement" },
   },
@@ -223,16 +223,16 @@ const fr: Dictionary = {
       {
         title: "Donnez une raison de réserver maintenant.",
         body: "Des codes pour un pourcentage de remise, un montant de remise ou des billets offerts pour un achat.",
-        points: ["Des limites d’utilisations, de dates et de types de billets", "Un lien qui applique le code pour l’acheteur", "Voyez ce que chaque code a rapporté"],
+        points: ["Des limites d’utilisation, de dates et de types de billets", "Un lien qui applique le code pour l’acheteur", "Voyez ce que chaque code a rapporté"],
       },
       {
         title: "Une entrée toujours fluide.",
         body: "Scannez les billets avec n’importe quel téléphone. La liste d’invités se met à jour pour toute l’équipe à l’entrée.",
-        points: ["Un billet ne passe qu’une fois", "Retrouvez un invité par son nom ou son numéro de réservation", "L’équipe d’accueil voit le nombre d’entrées, jamais l’argent"],
+        points: ["Un billet ne passe qu’une fois", "Retrouvez un invité par son nom ou son numéro de réservation", "L’équipe d’accueil voit le nombre d’entrées, jamais les recettes"],
       },
       {
         title: "Soyez payé dans votre propre devise.",
-        body: "Les recettes arrivent sur votre compte bancaire après chaque événement. Vendez dans plusieurs pays : chacun verse localement.",
+        body: "Les recettes arrivent sur votre compte bancaire après chaque événement. Vendez dans plusieurs pays : chacun vous paie localement.",
         points: ["Soldes et historique par devise", "Les remboursements gérés pour vous", "Vos coordonnées bancaires restent chez le prestataire de paiement"],
       },
       {
